@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <!-- Sky: soft golden-hour gradient -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0deb6"/>
+      <stop offset="35%" stop-color="#ecd2a0"/>
+      <stop offset="65%" stop-color="#e0b978"/>
+      <stop offset="100%" stop-color="#c79858"/>
+    </linearGradient>
+    <!-- Warm atmospheric haze at horizon -->
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e4c2" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#f6e4c2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d8b079" stop-opacity="0.85"/>
+    </linearGradient>
+    <!-- Warm low sun glow -->
+    <radialGradient id="sun" cx="78%" cy="22%" r="35%">
+      <stop offset="0%" stop-color="#fbedc7" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#f8d897" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f0deb6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Stone tones (light-to-shadow) for building variation -->
+    <linearGradient id="stoneA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6c990"/>
+      <stop offset="100%" stop-color="#ad8c5a"/>
+    </linearGradient>
+    <linearGradient id="stoneB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6b47d"/>
+      <stop offset="100%" stop-color="#93733f"/>
+    </linearGradient>
+    <linearGradient id="stoneC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9a169"/>
+      <stop offset="100%" stop-color="#7a5a2e"/>
+    </linearGradient>
+    <!-- Iconic dome gradient, gold -->
+    <radialGradient id="dome" cx="50%" cy="60%" r="60%">
+      <stop offset="0%" stop-color="#f4d98a"/>
+      <stop offset="70%" stop-color="#c99842"/>
+      <stop offset="100%" stop-color="#8a6324"/>
+    </radialGradient>
+
+    <!-- Bottom ground fade -->
+    <linearGradient id="grounded" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a6324" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2d1f10" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <!-- Feathery olive foliage (ellipse clusters) -->
+    <symbol id="olive" viewBox="0 0 200 100" overflow="visible">
+      <g fill="#2b2418" opacity="0.78">
+        <ellipse cx="40"  cy="50" rx="42" ry="13"/>
+        <ellipse cx="80"  cy="30" rx="36" ry="10"/>
+        <ellipse cx="110" cy="55" rx="38" ry="12"/>
+        <ellipse cx="140" cy="35" rx="28" ry="9"/>
+        <ellipse cx="155" cy="60" rx="32" ry="10"/>
+        <ellipse cx="25"  cy="72" rx="30" ry="9"/>
+      </g>
+      <g fill="#1e170d" opacity="0.55">
+        <ellipse cx="50" cy="55" rx="14" ry="5"/>
+        <ellipse cx="95" cy="42" rx="16" ry="5"/>
+        <ellipse cx="130" cy="60" rx="14" ry="5"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- Base sky -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#sun)"/>
+
+  <!-- Far mountains (atmospheric depth) -->
+  <path d="M0 680 Q200 640 380 665 T760 655 Q920 640 1100 660 T1480 650 Q1680 660 1920 645 L1920 770 L0 770 Z"
+        fill="#b68c56" opacity="0.45"/>
+  <path d="M0 720 Q260 680 520 700 T1020 695 Q1260 680 1520 705 T1920 700 L1920 800 L0 800 Z"
+        fill="#8a6630" opacity="0.55"/>
+
+  <!-- Mid city layer — further back -->
+  <g fill="url(#stoneA)" opacity="0.82">
+    <rect x="0"   y="760" width="160" height="320"/>
+    <rect x="140" y="770" width="90"  height="310"/>
+    <rect x="220" y="745" width="130" height="335"/>
+    <rect x="340" y="760" width="80"  height="320"/>
+    <rect x="410" y="780" width="110" height="300"/>
+    <rect x="510" y="755" width="90"  height="325"/>
+    <rect x="590" y="770" width="130" height="310"/>
+    <rect x="710" y="760" width="100" height="320"/>
+    <rect x="800" y="745" width="110" height="335"/>
+    <rect x="900" y="770" width="80"  height="310"/>
+    <rect x="970" y="760" width="120" height="320"/>
+    <rect x="1080" y="750" width="100" height="330"/>
+    <rect x="1170" y="770" width="110" height="310"/>
+    <rect x="1270" y="760" width="90"  height="320"/>
+    <rect x="1350" y="750" width="130" height="330"/>
+    <rect x="1470" y="770" width="80"  height="310"/>
+    <rect x="1540" y="755" width="110" height="325"/>
+    <rect x="1640" y="770" width="100" height="310"/>
+    <rect x="1730" y="760" width="110" height="320"/>
+    <rect x="1830" y="770" width="90"  height="310"/>
+  </g>
+
+  <!-- Iconic Dome of the Rock (center-right, gold) -->
+  <g>
+    <!-- Base drum -->
+    <rect x="920" y="650" width="160" height="90" fill="url(#stoneB)"/>
+    <!-- Colonnaded platform shadow -->
+    <rect x="900" y="735" width="200" height="12" fill="#6b4a1f"/>
+    <!-- Dome -->
+    <path d="M920 660 Q1000 520 1080 660 Z" fill="url(#dome)"/>
+    <!-- Dome highlight -->
+    <path d="M940 640 Q990 560 1030 610" stroke="#fbedc7" stroke-width="4" fill="none" opacity="0.7" stroke-linecap="round"/>
+    <!-- Spire -->
+    <rect x="997" y="480" width="6" height="40" fill="#a17228"/>
+    <circle cx="1000" cy="476" r="6" fill="#f4d98a"/>
+  </g>
+
+  <!-- Church/tower silhouettes flanking the dome -->
+  <g fill="url(#stoneC)">
+    <!-- Left tower -->
+    <rect x="780" y="590" width="60" height="490"/>
+    <polygon points="780,590 810,540 840,590"/>
+    <rect x="805" y="520" width="10" height="25"/>
+    <circle cx="810" cy="516" r="4" fill="#a17228"/>
+    <!-- Right minaret -->
+    <rect x="1200" y="570" width="30" height="510"/>
+    <polygon points="1200,570 1215,520 1230,570"/>
+    <circle cx="1215" cy="514" r="4" fill="#a17228"/>
+  </g>
+
+  <!-- Front city — warmer, more detail -->
+  <g fill="url(#stoneB)">
+    <rect x="60"   y="820" width="130" height="260"/>
+    <rect x="190"  y="805" width="100" height="275"/>
+    <rect x="290"  y="830" width="120" height="250"/>
+    <rect x="410"  y="810" width="110" height="270"/>
+    <rect x="520"  y="825" width="130" height="255"/>
+    <rect x="650"  y="815" width="100" height="265"/>
+    <rect x="750"  y="830" width="120" height="250"/>
+    <rect x="870"  y="820" width="130" height="260"/>
+    <rect x="1000" y="810" width="110" height="270"/>
+    <rect x="1110" y="830" width="130" height="250"/>
+    <rect x="1240" y="815" width="110" height="265"/>
+    <rect x="1350" y="820" width="130" height="260"/>
+    <rect x="1480" y="810" width="110" height="270"/>
+    <rect x="1590" y="830" width="120" height="250"/>
+    <rect x="1710" y="815" width="110" height="265"/>
+    <rect x="1820" y="825" width="100" height="255"/>
+  </g>
+
+  <!-- Smaller dome on a front building (Christian church) -->
+  <g>
+    <rect x="450" y="780" width="70" height="40" fill="url(#stoneC)"/>
+    <path d="M450 790 Q485 740 520 790 Z" fill="url(#stoneC)"/>
+    <rect x="482" y="725" width="6" height="18" fill="#7a5a2e"/>
+    <circle cx="485" cy="721" r="3" fill="#e6c990"/>
+  </g>
+
+  <!-- Arched window cutouts (warm windows glowing) -->
+  <g fill="#f1d59a" opacity="0.85">
+    <rect x="82"   y="870" width="6" height="14" rx="3"/>
+    <rect x="112"  y="870" width="6" height="14" rx="3"/>
+    <rect x="214"  y="860" width="6" height="14" rx="3"/>
+    <rect x="320"  y="880" width="6" height="14" rx="3"/>
+    <rect x="440"  y="860" width="6" height="14" rx="3"/>
+    <rect x="560"  y="880" width="6" height="14" rx="3"/>
+    <rect x="680"  y="860" width="6" height="14" rx="3"/>
+    <rect x="790"  y="880" width="6" height="14" rx="3"/>
+    <rect x="900"  y="870" width="6" height="14" rx="3"/>
+    <rect x="1040" y="860" width="6" height="14" rx="3"/>
+    <rect x="1160" y="880" width="6" height="14" rx="3"/>
+    <rect x="1280" y="860" width="6" height="14" rx="3"/>
+    <rect x="1400" y="870" width="6" height="14" rx="3"/>
+    <rect x="1520" y="860" width="6" height="14" rx="3"/>
+    <rect x="1640" y="880" width="6" height="14" rx="3"/>
+    <rect x="1760" y="870" width="6" height="14" rx="3"/>
+  </g>
+
+  <!-- Subtle birds -->
+  <g fill="#4a2f17" opacity="0.55">
+    <path d="M360 340 q6 -6 12 0 q6 -6 12 0" stroke="#4a2f17" stroke-width="1.2" fill="none"/>
+    <path d="M420 300 q5 -5 10 0 q5 -5 10 0" stroke="#4a2f17" stroke-width="1.2" fill="none"/>
+    <path d="M540 360 q4 -4 8 0 q4 -4 8 0" stroke="#4a2f17" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- Atmospheric haze over the whole scene -->
+  <rect y="400" width="1920" height="680" fill="url(#haze)"/>
+
+  <!-- Foreground olive branches — left and right -->
+  <use href="#olive" x="-60" y="890" width="520" height="260"/>
+  <use href="#olive" x="1460" y="870" width="520" height="260"/>
+
+  <!-- Ground fade at the very bottom -->
+  <rect y="900" width="1920" height="180" fill="url(#grounded)"/>
+</svg>

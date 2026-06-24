@@ -1,0 +1,5 @@
+# Auto-requests a review from Miguel on every pull request.
+# Note: with branch protection off, this assigns a reviewer but does not block
+# merges. It is a prompt, not a hard gate. The team treats Miguel's approval as
+# required by convention.
+* @migesebastian

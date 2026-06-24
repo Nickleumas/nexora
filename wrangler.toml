@@ -1,0 +1,16 @@
+# Cloudflare Workers Static Assets configuration.
+#
+# Tells `wrangler deploy` to skip its Next.js framework auto-detection (which
+# wants OpenNext + Next.js 15) and just upload the static export from `out/`.
+# This site fully prerenders, so no Worker code is needed — Cloudflare serves
+# the HTML/CSS/JS directly from its global edge network.
+
+name = "nexoraco"
+compatibility_date = "2026-04-26"
+
+[assets]
+directory = "./out"
+# /en/about → serves out/en/about.html (and 301-redirects /en/about/ to /en/about)
+html_handling = "auto-trailing-slash"
+# Fall back to the prerendered 404.html for unknown paths.
+not_found_handling = "404-page"

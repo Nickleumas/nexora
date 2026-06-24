@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects.
+# Bare root → English locale. Hebrew speakers can swap via the navbar toggle.
+/  /en  301
+
+# Common mistypes / shortcuts
+/about       /en/about         301
+/services    /en/services      301
+/contact     /en/contact       301
+/faq         /en/faq           301
+/partners    /en/partners      301
+/how-it-works /en/how-it-works 301

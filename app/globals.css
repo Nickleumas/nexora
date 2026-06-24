@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #1a1612;
+  --ink-soft: #3d332a;
+  --bone: #f2ebdd;
+  --sand: #e8dfcd;
+  --taupe: #b9a482;
+  --clay: #8c7252;
+  --silver: #b5a794;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bone);
+}
+
+body {
+  background: var(--bone);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Warm hairlines — always warm-toned silver, not cool. */
+.hairline {
+  border-color: rgba(181, 167, 148, 0.45);
+}
+.hairline-on-dark {
+  border-color: rgba(185, 164, 130, 0.28);
+}
+
+.label-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+[dir='rtl'] .label-caps {
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.italic-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+[dir='rtl'] .italic-serif {
+  font-family: var(--font-frank), Georgia, serif;
+  font-style: normal;
+}
+
+/* Pill-arrow hover: arrow nudges forward on hover, RTL-aware. */
+.pill-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pill-arrow__icon {
+  transition: transform 0.25s ease;
+}
+.pill-arrow:hover .pill-arrow__icon {
+  transform: translateX(4px);
+}
+[dir='rtl'] .pill-arrow__icon {
+  transform: scaleX(-1);
+}
+[dir='rtl'] .pill-arrow:hover .pill-arrow__icon {
+  transform: translateX(-4px) scaleX(-1);
+}
+
+/* Decorative ornamental separator — used sparingly between sections. */
+.ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--taupe);
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-fade,
+  .motion-fade--in,
+  .pill-arrow__icon {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

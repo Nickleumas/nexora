@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <!-- Warm interior stone wall -->
+    <linearGradient id="wallLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9d3a8"/>
+      <stop offset="100%" stop-color="#b08e5d"/>
+    </linearGradient>
+    <!-- Stone block tone variation -->
+    <linearGradient id="wallShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0e0a06" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0e0a06" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Warm glow from beyond the arch -->
+    <radialGradient id="view" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#fae9bf"/>
+      <stop offset="45%" stop-color="#e6c484"/>
+      <stop offset="100%" stop-color="#a87a3b"/>
+    </radialGradient>
+    <!-- Sky beyond the arch -->
+    <linearGradient id="skyview" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e2b3"/>
+      <stop offset="70%" stop-color="#dfb878"/>
+      <stop offset="100%" stop-color="#a3733a"/>
+    </linearGradient>
+    <!-- Floor gradient -->
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b49060"/>
+      <stop offset="100%" stop-color="#5f4425"/>
+    </linearGradient>
+    <!-- Gold inset for ornament -->
+    <linearGradient id="ornament" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c37c"/>
+      <stop offset="100%" stop-color="#8a6428"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stone wall base -->
+  <rect width="800" height="1000" fill="url(#wallLight)"/>
+
+  <!-- Stone block coursework — subtle, as if cut stone -->
+  <g stroke="#7a5a30" stroke-width="1" opacity="0.22">
+    <line x1="0" y1="90"  x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="760" x2="800" y2="760"/>
+    <line x1="0" y1="850" x2="800" y2="850"/>
+    <line x1="0" y1="940" x2="800" y2="940"/>
+    <line x1="130" y1="0"   x2="130" y2="90"/>
+    <line x1="280" y1="90"  x2="280" y2="180"/>
+    <line x1="420" y1="180" x2="420" y2="270"/>
+    <line x1="570" y1="0"   x2="570" y2="90"/>
+    <line x1="700" y1="90"  x2="700" y2="180"/>
+    <line x1="180" y1="270" x2="180" y2="360"/>
+    <line x1="620" y1="270" x2="620" y2="360"/>
+    <line x1="120" y1="760" x2="120" y2="850"/>
+    <line x1="270" y1="850" x2="270" y2="940"/>
+    <line x1="540" y1="760" x2="540" y2="850"/>
+    <line x1="680" y1="850" x2="680" y2="940"/>
+  </g>
+
+  <!-- Side wall shadows -->
+  <rect x="0" y="0" width="200" height="1000" fill="url(#wallShadow)"/>
+  <rect x="600" y="0" width="200" height="1000" fill="url(#wallShadow)" transform="translate(800 0) scale(-1 1)"/>
+
+  <!-- Arch opening — tall Byzantine/Ottoman profile, revealing an exterior view -->
+  <g>
+    <!-- Outer arch frame (stone) -->
+    <path d="M200 820
+             L200 340
+             Q200 180 400 180
+             Q600 180 600 340
+             L600 820 Z"
+          fill="#7a5a30"/>
+    <!-- Inner opening (the view) -->
+    <path d="M222 810
+             L222 345
+             Q222 202 400 202
+             Q578 202 578 345
+             L578 810 Z"
+          fill="url(#skyview)"/>
+    <!-- Glow/haze from outside -->
+    <path d="M222 810
+             L222 345
+             Q222 202 400 202
+             Q578 202 578 345
+             L578 810 Z"
+          fill="url(#view)" opacity="0.55"/>
+
+    <!-- Distant mountains through the arch -->
+    <path d="M222 620 Q300 575 380 600 T540 595 L578 600 L578 810 L222 810 Z"
+          fill="#b0834a" opacity="0.6"/>
+    <path d="M222 670 Q310 640 400 660 T578 650 L578 810 L222 810 Z"
+          fill="#7a5125" opacity="0.8"/>
+
+    <!-- Foreground stone balustrade seen through the arch -->
+    <rect x="222" y="730" width="356" height="80" fill="#4a341a"/>
+    <!-- Balusters -->
+    <g fill="#6d4a23">
+      <rect x="238" y="740" width="18" height="60" rx="3"/>
+      <rect x="276" y="740" width="18" height="60" rx="3"/>
+      <rect x="314" y="740" width="18" height="60" rx="3"/>
+      <rect x="352" y="740" width="18" height="60" rx="3"/>
+      <rect x="390" y="740" width="18" height="60" rx="3"/>
+      <rect x="428" y="740" width="18" height="60" rx="3"/>
+      <rect x="466" y="740" width="18" height="60" rx="3"/>
+      <rect x="504" y="740" width="18" height="60" rx="3"/>
+      <rect x="542" y="740" width="18" height="60" rx="3"/>
+    </g>
+
+    <!-- Distant palm silhouettes -->
+    <g fill="#2d1f10" opacity="0.55">
+      <rect x="295" y="660" width="4" height="70"/>
+      <path d="M297 660 q-20 -6 -30 6 M297 660 q-18 -14 -26 0 M297 660 q-14 -22 -8 -8 M297 660 q18 -6 30 6 M297 660 q16 -14 24 0"
+            stroke="#2d1f10" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="470" y="648" width="4" height="82"/>
+      <path d="M472 648 q-22 -8 -32 6 M472 648 q-20 -16 -28 0 M472 648 q-16 -24 -8 -8 M472 648 q20 -8 32 6 M472 648 q18 -16 26 0"
+            stroke="#2d1f10" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Keystone ornament -->
+    <rect x="390" y="188" width="20" height="38" fill="url(#ornament)"/>
+    <!-- Archivolt detail: thin inner rule -->
+    <path d="M232 810 L232 345 Q232 212 400 212 Q568 212 568 345 L568 810"
+          stroke="#3d2a14" stroke-width="2" fill="none" opacity="0.5"/>
+
+    <!-- Column pedestals -->
+    <rect x="180" y="820" width="60" height="30" fill="#5f4425"/>
+    <rect x="560" y="820" width="60" height="30" fill="#5f4425"/>
+  </g>
+
+  <!-- Floor -->
+  <rect x="0" y="850" width="800" height="150" fill="url(#floor)"/>
+  <!-- Floor tile seams -->
+  <g stroke="#6d4a23" stroke-width="1" opacity="0.3">
+    <line x1="0" y1="890" x2="800" y2="890"/>
+    <line x1="0" y1="945" x2="800" y2="945"/>
+    <line x1="120" y1="850" x2="120" y2="1000"/>
+    <line x1="260" y1="850" x2="260" y2="1000"/>
+    <line x1="400" y1="850" x2="400" y2="1000"/>
+    <line x1="540" y1="850" x2="540" y2="1000"/>
+    <line x1="680" y1="850" x2="680" y2="1000"/>
+  </g>
+
+  <!-- Olive branch draping from upper-left corner -->
+  <g fill="#2b2418" opacity="0.78">
+    <ellipse cx="80"  cy="120" rx="58" ry="16"/>
+    <ellipse cx="130" cy="95"  rx="42" ry="12"/>
+    <ellipse cx="170" cy="130" rx="50" ry="14"/>
+    <ellipse cx="30"  cy="170" rx="44" ry="13"/>
+    <ellipse cx="90"  cy="200" rx="38" ry="11"/>
+  </g>
+  <g fill="#1a1410" opacity="0.5">
+    <ellipse cx="100" cy="140" rx="18" ry="6"/>
+    <ellipse cx="50"  cy="190" rx="14" ry="5"/>
+  </g>
+
+  <!-- Subtle floor highlight reflection from the archway -->
+  <ellipse cx="400" cy="880" rx="200" ry="14" fill="#f4d98a" opacity="0.22"/>
+
+  <!-- Column shadows on the floor -->
+  <rect x="190" y="848" width="44" height="4" fill="#3d2a14" opacity="0.55"/>
+  <rect x="560" y="848" width="44" height="4" fill="#3d2a14" opacity="0.55"/>
+</svg>

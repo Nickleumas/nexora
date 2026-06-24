@@ -1,0 +1,53 @@
+/**
+ * Centralized placeholder values for Phase 1.
+ *
+ * Every value here is a TEMP placeholder to be confirmed or replaced by the
+ * client before launch. Keep this file as the single source of truth so the
+ * swap is one edit per value rather than a grep across the codebase.
+ *
+ * The interim images are hand-built SVG compositions — warm golden-hour
+ * Jerusalem silhouette for the hero and a warm-stone arched villa opening for
+ * the editorial section. Once the client supplies real photography, drop the
+ * files in `/public` and swap the paths below.
+ */
+
+export const PLACEHOLDERS = {
+  /**
+   * Hero background. Swap for the client's Jerusalem photo when available.
+   * Interim is a luxury-grade SVG: warm sky, depth-layered city, dome of the
+   * rock silhouette, olive branches.
+   */
+  heroImage: '/hero-placeholder.svg',
+
+  /**
+   * Editorial split section imagery. Swap for an interior, architectural
+   * detail, or property photo. Interim SVG is a warm arched villa opening
+   * with a Mediterranean landscape beyond.
+   */
+  editorialImage: '/arch-placeholder.svg',
+
+  /** TBD by client before launch. */
+  calendlyUrl: 'https://calendly.com/your-handle/consultation',
+
+  /**
+   * TBD by client before launch. Current value is the legacy
+   * `shaked.realestate.tlv` WhatsApp line and may be replaced
+   * once the Miami/Israel brand pivot finalizes a unified contact.
+   */
+  whatsappNumber: '972542985933',
+  whatsappDisplay: '+972 54 298 5933',
+
+  /**
+   * TBD by client before launch. Same caveat as `whatsappNumber`:
+   * may swap to a NEXORA-branded address once finalized.
+   */
+  contactEmail: 'shaked.realestate.tlv@gmail.com',
+
+  /** Production URL, used in sitemap and OG metadata. Set at deploy time. */
+  siteUrl: 'https://nexoraco.org'
+} as const;
+
+export const whatsappUrl = (message?: string): string => {
+  const base = `https://wa.me/${PLACEHOLDERS.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+};

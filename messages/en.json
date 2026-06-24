@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "title": "NEXORA",
+    "description": "NEXORA provides private A to Z guidance for relocation, real estate, and global access between Miami and Israel. Personally guided, quietly handled.",
+    "about": {
+      "title": "About",
+      "description": "The founder, the mission, and the philosophy behind a community-first advisory between Miami and Israel."
+    },
+    "services": {
+      "title": "Services",
+      "description": "Relocation, real estate, investor visas, business setup, financing, and legal guidance. Coordinated under one relationship."
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "description": "Five measured stages, one prepared team. From the first conversation to long after the move."
+    },
+    "partners": {
+      "title": "Partners",
+      "description": "The attorneys, bankers, surveyors, and builders the firm relies on — vetted through repeat work, introduced when the moment asks for them."
+    },
+    "faq": {
+      "title": "Frequently Asked",
+      "description": "The questions clients ask before the first call — purchasing in Israel, taxation, financing, and what working with us looks like."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Begin with a conversation. Schedule a consultation, message directly, or reach us by email. No sales pitch."
+    }
+  },
+  "brand": {
+    "name": "NEXORA"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "howItWorks": "How It Works",
+    "partners": "Partners",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "consultation": "Schedule Consultation",
+    "menuLabel": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "locale": {
+    "switchTo": "Switch language",
+    "en": "EN",
+    "he": "עב"
+  },
+  "hero": {
+    "eyebrow": "NEXORA",
+    "headline": "Relocation, Real Estate & Private Global Access",
+    "italic": "One point of contact, unlimited connections, entirely handled",
+    "subheadline": "Personalized A to Z guidance for individuals, families, investors, and entrepreneurs building their next chapter between Miami and Israel.",
+    "primaryCta": "Schedule a Consultation",
+    "secondaryCta": "Learn More",
+    "scrollIndicator": "Scroll"
+  },
+  "trustBar": {
+    "eyebrow": "At a Glance",
+    "items": {
+      "one": {
+        "value": "Israel & Miami",
+        "label": "Primary advisory markets"
+      },
+      "three": {
+        "value": "Trusted network",
+        "label": "Real estate, banking, legal, and immigration professionals"
+      },
+      "four": {
+        "value": "English · Hebrew",
+        "label": "Direct, no interpreter"
+      }
+    }
+  },
+  "value": {
+    "eyebrow": "Our Position",
+    "italic": "Between Miami and Israel, quietly bridged.",
+    "body": "NEXORA provides personalized A to Z guidance for individuals, families, investors, and entrepreneurs looking to relocate, invest, or build their next chapter in Israel or Miami. Whether you are exploring Miami real estate, moving to Israel, investor visa opportunities, business setup, financing solutions, or discovering strategic opportunities in areas such as Wynwood and South Florida, we connect you with the right people, the right opportunities, and the right strategy. Through a trusted network of leading real estate companies, banks, immigration professionals, attorneys, and business experts, NEXORA offers private access, global connections, and real support every step of the way.",
+    "closing": "Quietly, thoroughly, on your behalf."
+  },
+  "editorial": {
+    "eyebrow": "How We Work",
+    "heading": "A true A to Z concierge experience.",
+    "italic": "Strategy, discretion, and personal care across every step.",
+    "body": "At NEXORA, we guide individuals, families, investors, and entrepreneurs who are looking to relocate, invest, or build a new chapter in Miami or Israel. From understanding your goals and identifying the right opportunities, to real estate, investor visas, financing, business setup, legal guidance, and trusted local connections, we manage each step with clarity and care. Our role is simple: to open the right doors, connect you with the right people, and make your transition smooth, secure, and personally handled.",
+    "bullets": {
+      "one": {
+        "title": "One advisor, full arc",
+        "body": "A single, discreet point of contact for every introduction, question, and decision across the move."
+      },
+      "two": {
+        "title": "Local presence, both shores",
+        "body": "On the ground in Tel Aviv, Jerusalem, and Miami. Cultural and regulatory fluency in both markets, no interpreter required."
+      },
+      "three": {
+        "title": "The room, already assembled",
+        "body": "Attorneys, bankers, immigration counsel, lenders, builders, and business experts. Quietly, pre-vetted, ready at the moment you need them."
+      }
+    },
+    "cta": "Learn how we work"
+  },
+  "footer": {
+    "tagline": "Relocation, real estate, and private global access. Quietly guided.",
+    "linksHeading": "Navigate",
+    "contactHeading": "Contact",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "email": "shaked.realestate.tlv@gmail.com",
+    "whatsappDisplay": "+972 54 298 5933",
+    "rights": "All rights reserved.",
+    "cities": "Israel · Miami",
+    "nav": "Footer"
+  },
+  "aria": {
+    "primaryNav": "Primary",
+    "hero": "Hero"
+  },
+  "whatsapp": {
+    "aria": "Contact NEXORA on WhatsApp"
+  },
+  "notFound": {
+    "title": "This page isn't where we expected it.",
+    "italic": "Let us take you back to safer ground.",
+    "cta": "Return to homepage"
+  },
+  "cta": {
+    "eyebrow": "Begin a Conversation",
+    "headline": "One call, no sales pitch.",
+    "italic": "We will tell you plainly whether we are the right fit."
+  },
+  "aboutHero": {
+    "eyebrow": "The Advisory",
+    "headline": "Built as a private desk, not an agency.",
+    "italic": "A single advisor, a quiet room, and a network assembled over years."
+  },
+  "about": {
+    "intro": {
+      "eyebrow": "From the Founder",
+      "heading": "Why NEXORA exists.",
+      "body": "For me, NEXORA is about much more than real estate or relocation. It was built from a deeper mission, helping Jewish individuals, families, and entrepreneurs from around the world find places where they can feel safe, connected, and truly at home. Today, I help members of our community navigate life-changing moves to Israel or Miami through trusted A to Z guidance, whether that includes relocation, real estate, business opportunities, financing, investor visas, or building an entirely new chapter. In a world where many Jewish families are searching for stronger communities, greater security, and a true sense of belonging, NEXORA was created to make that journey personal, strategic, and never taken alone.",
+      "closing": "Sometimes the right move is not just about where you live. It is about where you feel you belong."
+    },
+    "principal": {
+      "eyebrow": "The Principal",
+      "name": "Shaked",
+      "role": "Founder & Principal",
+      "bio": "Two decades guiding relocations, real estate transactions, and cross-border moves between the United States and Israel. Raised between Miami and Tel Aviv, fluent in both markets by practice rather than translation. The relationships the firm draws on, attorneys, bankers, immigration counsel, builders, and municipal contacts, were built one engagement at a time.",
+      "signature": "Shaked",
+      "italicNote": "I answer the phone when my clients call. That is the service."
+    },
+    "principles": {
+      "eyebrow": "What Guides Us",
+      "heading": "Three commitments.",
+      "items": {
+        "one": {
+          "title": "Community before transactions",
+          "body": "At NEXORA, we work with people, not files. Every family, investor, or entrepreneur we guide becomes part of a trusted global Jewish network built on relationships, discretion, and long-term support."
+        },
+        "two": {
+          "title": "Clarity before relocation",
+          "body": "Every move begins with understanding your goals, your family, your lifestyle, and your vision. Before discussing properties, visas, or business opportunities, we build the right strategy for your next chapter."
+        },
+        "three": {
+          "title": "Security before opportunity",
+          "body": "For many in our community, relocation is about more than investment. It is about belonging, safety, and building a future in places like Miami or Israel where you can feel connected, supported, and truly at home."
+        }
+      }
+    },
+    "closingNote": {
+      "eyebrow": "A Final Note",
+      "body": "You can read about the process on the following pages. But the most important thing we offer is difficult to put on a page: someone on your side of the table, in a journey that otherwise expects you to find your own way."
+    }
+  },
+  "howItWorksHero": {
+    "eyebrow": "The Process",
+    "headline": "Five measured stages, one prepared team.",
+    "italic": "From the first conversation to long after the close."
+  },
+  "howItWorks": {
+    "intro": {
+      "eyebrow": "Overview",
+      "body": "Every engagement begins the same way and follows the same arc. The content varies — what you are buying, where, under what structure — but the sequence is consistent. Predictability is the point."
+    },
+    "steps": {
+      "one": {
+        "number": "01",
+        "title": "The first conversation",
+        "body": "Before anything is searched, we spend time understanding what you are trying to accomplish — the position, the timeframe, the constraints, and the appetites you actually hold. Ninety minutes, usually by video. No material is shared, no listings are sent. Most clients start here."
+      },
+      "two": {
+        "number": "02",
+        "title": "A mandate, privately written",
+        "body": "A short memo documenting what we agreed — the scope, the geography, the structure, the budget envelope, and the criteria for a yes. This is the reference document we both work against. It is revised only on purpose."
+      },
+      "three": {
+        "number": "03",
+        "title": "Sourcing and first-pass judgment",
+        "body": "On-market and off-market opportunities, filtered through the criteria in the memo and our own knowledge of the relevant buildings, streets, and operators. You see curated material with commentary, not a feed."
+      },
+      "four": {
+        "number": "04",
+        "title": "Diligence, assembled under one file",
+        "body": "Survey, title, legal, tax, zoning, and where appropriate architectural and engineering review — pulled together and summarized for a decision. We handle the coordination; you see the conclusions and the trade-offs."
+      },
+      "five": {
+        "number": "05",
+        "title": "Structure, close, and the days after",
+        "body": "Deal structure shaped around your position rather than a template. Closing counsel engaged. Post-close coordination — renovation, operations, tenant search, or exit planning — continues under the same relationship. The phone stays on."
+      }
+    },
+    "timeline": {
+      "eyebrow": "Typical Timeline",
+      "heading": "A calendar most clients can plan against.",
+      "italic": "Figures below are typical; specific mandates vary.",
+      "items": {
+        "one": {
+          "phase": "Weeks 1–2",
+          "title": "First conversation through mandate memo",
+          "body": "Two or three exchanges, a written scope, a shared understanding of what a yes looks like."
+        },
+        "two": {
+          "phase": "Weeks 2–8",
+          "title": "Sourcing and initial review",
+          "body": "First qualified properties surface. Some clients find their fit here; some want to see more before moving."
+        },
+        "three": {
+          "phase": "Weeks 6–12",
+          "title": "Diligence and structuring",
+          "body": "On a chosen property, the diligence pack assembles and a closing structure is built."
+        },
+        "four": {
+          "phase": "Weeks 10–16",
+          "title": "Close and handover",
+          "body": "Signed, funded, keys. Post-close work continues depending on what the property is for."
+        }
+      }
+    }
+  },
+  "servicesHero": {
+    "eyebrow": "What We Handle",
+    "headline": "Three service lines. One relationship.",
+    "italic": "Acquisition, disposition, and what happens after."
+  },
+  "services": {
+    "intro": {
+      "eyebrow": "Scope",
+      "body": "Every client is different. What does not change is the posture: one advisor, one point of contact, a network already in place. The three lines below describe what that looks like in practice."
+    },
+    "acquisition": {
+      "eyebrow": "01 · Acquisition Advisory",
+      "heading": "Finding, diligencing, and closing the right property.",
+      "italic": "From the first brief to the keys in hand.",
+      "body": "Most clients arrive with an acquisition in mind — a primary residence, a pied-à-terre, an investment holding, or the physical footprint for a business. We take the brief, translate it into a written mandate, and work the mandate as long as it takes.",
+      "items": {
+        "one": "On-market and off-market sourcing, filtered through our own judgment",
+        "two": "Neighborhood, building, and operator-level context before you visit",
+        "three": "Full diligence pack: legal, tax, survey, zoning, architectural where relevant",
+        "four": "Deal structure — entity, financing, currency — shaped around your position",
+        "five": "Coordination of closing counsel, escrow, notarization, and funds transfer"
+      }
+    },
+    "sellSide": {
+      "eyebrow": "02 · Sell-Side Representation",
+      "heading": "Discreet dispositions to qualified buyers only.",
+      "italic": "When the moment arrives to sell, quietly.",
+      "body": "For clients holding property in Israel who want to exit without a public process, we represent privately — surfacing qualified buyers through our network rather than an open-market listing. Pricing is supported by comparable closed transactions, not public asking prices.",
+      "items": {
+        "one": "Pre-listing market review and a defensible private price",
+        "two": "Buyer qualification — financing confirmed, intent verified, counsel retained",
+        "three": "Narrative, photography, and viewings calibrated to a small, serious audience",
+        "four": "Negotiation and diligence management through to closing",
+        "five": "Coordinated tax planning with your existing advisors where applicable"
+      }
+    },
+    "operational": {
+      "eyebrow": "03 · Operational Services",
+      "heading": "The years between acquisition and exit.",
+      "italic": "When owning in Israel should feel no different than owning at home.",
+      "body": "For owners who are not on the ground, the period between close and exit is where most of the day-to-day friction accumulates. We carry that friction on our side so the asset performs without becoming a second job for you.",
+      "items": {
+        "one": "Renovation and construction oversight with vetted contractors",
+        "two": "Rental placement, management, and tenant relations",
+        "three": "Property maintenance, utilities, and municipal coordination",
+        "four": "Business entity services — incorporation, bookkeeping, compliance touchpoints",
+        "five": "Quiet, periodic exit planning — so selling is never a panic decision"
+      }
+    }
+  },
+  "contactHero": {
+    "eyebrow": "Begin a Conversation",
+    "headline": "Start with a call.",
+    "italic": "One conversation, no sales pitch. We will tell you plainly if we are the right fit."
+  },
+  "contact": {
+    "methods": {
+      "eyebrow": "Ways to Reach Us",
+      "heading": "Whichever is most comfortable.",
+      "items": {
+        "schedule": {
+          "title": "Schedule a Consultation",
+          "body": "A ninety-minute introductory call at a time that suits you. The fastest way to begin.",
+          "cta": "Book a time"
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "body": "A quick question or a check-in. We read every message and reply in business hours.",
+          "cta": "Message on WhatsApp"
+        },
+        "email": {
+          "title": "Email",
+          "body": "For longer notes, documents, or anything that should be written down. We answer within two working days.",
+          "cta": "Send an email"
+        }
+      }
+    },
+    "offices": {
+      "eyebrow": "Presence",
+      "heading": "Where we work from.",
+      "italic": "We come to you. The offices are the reference points, not the appointment.",
+      "items": {
+        "telAviv": {
+          "city": "Tel Aviv",
+          "note": "The operational base — most diligence, negotiations, and closings route through here."
+        },
+        "jerusalem": {
+          "city": "Jerusalem",
+          "note": "A second office and the primary presence for clients focused on the city and its surrounding communities."
+        },
+        "miami": {
+          "city": "Miami",
+          "note": "For first meetings, follow-ups, and clients building roots in South Florida or moving between hemispheres."
+        }
+      }
+    },
+    "form": {
+      "eyebrow": "Or Send A Note",
+      "heading": "Write to us directly.",
+      "italic": "A few lines is enough. We read every one.",
+      "note": "This form opens your email client with the message prefilled. Submissions will route to our inbox automatically in a later phase.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "message": "Message",
+        "messagePlaceholder": "A sentence or two about what you are looking to do."
+      },
+      "submit": "Send",
+      "subjectLine": "Inquiry from NEXORA site"
+    }
+  },
+  "faqHero": {
+    "eyebrow": "Frequently Asked",
+    "headline": "The questions clients ask before the first call.",
+    "italic": "If yours is not listed, ask us directly."
+  },
+  "faq": {
+    "intro": {
+      "eyebrow": "Before We Speak",
+      "body": "The following are the questions we hear most often from American clients considering a purchase, a sale, or an operating presence in Israel. The answers are a starting point. The better version of each is a conversation, because the specifics of your situation change the answer."
+    },
+    "items": {
+      "one": {
+        "q": "Do I need to be Israeli or Jewish to purchase property in Israel?",
+        "a": "No. Israel permits property ownership by foreign nationals in most cases. Certain state-owned or cooperative land parcels carry eligibility requirements, but the vast majority of private urban and suburban property is available to any qualified buyer. We clarify eligibility as part of early diligence."
+      },
+      "two": {
+        "q": "Can I purchase remotely from the United States?",
+        "a": "Yes. A remote purchase is executed via limited power of attorney to Israeli counsel, with all documents reviewed and signed at US notary and apostilled as required. We coordinate the entire chain. Many of our closings occur without the buyer setting foot on the property until after the deal is signed — though we never recommend it unless it genuinely cannot be otherwise."
+      },
+      "three": {
+        "q": "What are the typical closing costs?",
+        "a": "Purchase tax on the buyer side ranges materially with property value and residency status. Foreign buyers are generally taxed at higher brackets than domestic primary residents. Legal fees typically run 0.5% to 1.5% of purchase price. Additional costs include survey, registration, and brokerage where applicable. A full cost-stack memo is part of our standard diligence package."
+      },
+      "four": {
+        "q": "What financing is available to foreign buyers?",
+        "a": "Israeli banks will lend to foreign buyers, typically at 50% to 60% loan-to-value depending on the lender, the property, and the borrower's profile. US-based financing against Israeli property is less common and usually more expensive. We introduce to two or three appropriate lenders once we understand the mandate."
+      },
+      "five": {
+        "q": "How does Aliyah status change the picture?",
+        "a": "Materially. New immigrants qualify for a reduced purchase-tax bracket on a primary residence for a defined period. Additional tax and mortgage concessions exist. We coordinate with immigration counsel as part of diligence when status is in motion."
+      },
+      "six": {
+        "q": "What taxes apply to ongoing ownership and to an eventual sale?",
+        "a": "Ongoing ownership attracts property taxes (arnona) levied municipally, plus a small set of utility and communal fees. On sale, capital gains treatment (mas shevach) applies with exemptions, timing rules, and currency considerations that your US tax position interacts with. We coordinate with your US counsel and Israeli tax counsel through the lifecycle, not only at sale."
+      },
+      "seven": {
+        "q": "Do I need an Israeli attorney, and do you recommend one?",
+        "a": "Yes, every transaction requires Israeli real estate counsel. We introduce to attorneys we have worked with over multiple closings — selected for the transaction at hand, not the same name every time. You retain counsel directly; we coordinate alongside."
+      },
+      "eight": {
+        "q": "Which neighborhoods and cities do you focus on?",
+        "a": "Tel Aviv and Jerusalem are the operational cores. We also regularly transact in Herzliya, Ra'anana, Netanya, Caesarea, and selected moshavim and communal settlements. When a mandate calls for somewhere we do not know deeply, we say so and bring in a local partner rather than pretend otherwise."
+      },
+      "nine": {
+        "q": "Can you oversee a renovation after the purchase?",
+        "a": "Yes. We project-manage renovations under a separate scope of work, with vetted contractors, architects, and interior designers. The oversight is structured so you receive weekly progress and cost reporting without having to run the project yourself."
+      },
+      "ten": {
+        "q": "What is your fee structure?",
+        "a": "We charge a fixed engagement fee rather than a percentage of transaction value, so our incentive is not to push the number higher. The fee is disclosed at engagement and does not move based on outcome. For operational services, we charge monthly or per engagement, depending on the scope."
+      },
+      "eleven": {
+        "q": "Do you represent sellers as well as buyers?",
+        "a": "Yes. We handle discreet sell-side mandates for clients who want to exit privately, without a public listing. Sell-side work is a separate engagement and is conducted with the same posture as our buy-side work."
+      },
+      "twelve": {
+        "q": "How do we begin?",
+        "a": "An introductory call — ninety minutes, by video, at a time that suits you. No material exchange beforehand. If we are the right fit, we write the engagement memo. If we are not, we say so and point you in a better direction."
+      }
+    }
+  },
+  "partnersHero": {
+    "eyebrow": "The Room",
+    "headline": "Professionals who close quietly.",
+    "italic": "Vetted through repeat work, introduced when the moment asks for them."
+  },
+  "partners": {
+    "intro": {
+      "eyebrow": "How We Work With Partners",
+      "body": "The value of the firm is partly the network it draws on. Rather than list names publicly — most of our partners prefer to be introduced rather than advertised — we describe the categories and the standard we hold each to. The right person for your transaction is introduced at the right moment, not a default name assigned on day one."
+    },
+    "categories": {
+      "legal": {
+        "eyebrow": "01 · Legal Counsel",
+        "title": "Attorneys across real estate, tax, and immigration.",
+        "body": "Israeli real estate counsel for acquisition and disposition, Israeli tax counsel for structure and planning, immigration counsel where Aliyah or visa status is part of the picture. All have worked with cross-border clients for years; all are selected for the matter at hand rather than assigned by default."
+      },
+      "financial": {
+        "eyebrow": "02 · Financial & Currency",
+        "title": "Banking, lending, and FX partners.",
+        "body": "Israeli banks for mortgage origination, private banks for account relationships, currency specialists for material dollar-to-shekel conversions, and accountants for both sides of the Atlantic. Each relationship has been worked through multiple transactions."
+      },
+      "technical": {
+        "eyebrow": "03 · Technical Review",
+        "title": "Surveyors, inspectors, architects, engineers.",
+        "body": "Physical diligence is not optional. We work with surveyors and building inspectors for every meaningful property, and architects and structural engineers when a renovation, addition, or change of use is contemplated. You see the reports; we coordinate the scope and the timing."
+      },
+      "build": {
+        "eyebrow": "04 · Build & Design",
+        "title": "Contractors, interior, and landscape.",
+        "body": "For clients undertaking work after the close, we work with a small set of general contractors, interior designers, and landscape architects whose standards match the clients we place with them. We structure the contracts to protect the client, not the builder."
+      }
+    },
+    "trust": {
+      "eyebrow": "A Note on Names",
+      "body": "Many of the professionals we work with do not advertise and prefer to take work by introduction. Publishing their names here would reduce the value of the network rather than promote it. When you engage, you are introduced to the appropriate person directly — with context from us and the assumption that the relationship continues with or without our presence.",
+      "closing": "The room is real. The introduction is the point."
+    }
+  }
+}
