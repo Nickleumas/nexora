@@ -25,7 +25,7 @@ export default function NotFound() {
         </p>
         <Link
           href={`/${locale}`}
-          className={`${body} label-caps pill-arrow mt-10 inline-flex rounded-pill bg-ink px-6 py-3 text-bone border border-ink transition-colors hover:bg-clay hover:border-clay`}
+          className={`${body} label-caps pill-arrow mt-10 inline-flex rounded-sharp bg-ink px-6 py-3 text-bone border border-ink transition-colors hover:bg-clay hover:border-clay`}
         >
           <span>{t('cta')}</span>
           <svg className="pill-arrow__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">

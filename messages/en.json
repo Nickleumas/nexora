@@ -75,7 +75,7 @@
   "value": {
     "eyebrow": "Our Position",
     "italic": "Between Miami and Israel, quietly bridged.",
-    "body": "NEXORA provides personalized A to Z guidance for individuals, families, investors, and entrepreneurs looking to relocate, invest, or build their next chapter in Israel or Miami. Whether you are exploring Miami real estate, moving to Israel, investor visa opportunities, business setup, financing solutions, or discovering strategic opportunities in areas such as Wynwood and South Florida, we connect you with the right people, the right opportunities, and the right strategy. Through a trusted network of leading real estate companies, banks, immigration professionals, attorneys, and business experts, NEXORA offers private access, global connections, and real support every step of the way.",
+    "body": "We guide Jews from around the world who feel the world has changed, and decide it is time to live somewhere they can be Jewish without apologizing for it. Miami or Israel. Our guidance begins the moment you decide where you want to live, and from there we build everything else together.",
     "closing": "Quietly, thoroughly, on your behalf."
   },
   "editorial": {
@@ -129,9 +129,9 @@
     "italic": "We will tell you plainly whether we are the right fit."
   },
   "aboutHero": {
-    "eyebrow": "The Advisory",
-    "headline": "Built as a private desk, not an agency.",
-    "italic": "A single advisor, a quiet room, and a network assembled over years."
+    "eyebrow": "Invest. Relocate. Expand.",
+    "headline": "Helping Jews worldwide build their next chapter in Israel & Miami.",
+    "italic": "Private A to Z guidance."
   },
   "about": {
     "intro": {
@@ -144,7 +144,7 @@
       "eyebrow": "The Principal",
       "name": "Shaked",
       "role": "Founder & Principal",
-      "bio": "Two decades guiding relocations, real estate transactions, and cross-border moves between the United States and Israel. Raised between Miami and Tel Aviv, fluent in both markets by practice rather than translation. The relationships the firm draws on, attorneys, bankers, immigration counsel, builders, and municipal contacts, were built one engagement at a time.",
+      "bio": "For the past seven years I have worked in digital marketing and website development, with a focus on real estate and finance. Today I work with international clients who want to invest in Israel, relocate, or build a business here. I become your single, trusted point of contact for everything: real estate for investment or living; financing and tailored financial solutions; direct access to Israel's leading companies and opportunities; full A to Z guidance from paperwork to the closing of your next property or business deal; and strategic planning for entering the Israeli market. I work closely with leading companies such as Newmark Natam, Canada Israel, and Hagag Group, and with major banks such as Mizrahi Tefahot, giving my clients access to opportunities most people never see. My goal is simple: a complete, seamless experience under one roof, with no confusion, no running between professionals, and no costly mistakes. If you are based abroad and considering investing in Israel, relocating, or expanding here, this may be exactly the connection you have been looking for.",
       "signature": "Shaked",
       "italicNote": "I answer the phone when my clients call. That is the service."
     },
@@ -305,11 +305,6 @@
           "title": "WhatsApp",
           "body": "A quick question or a check-in. We read every message and reply in business hours.",
           "cta": "Message on WhatsApp"
-        },
-        "email": {
-          "title": "Email",
-          "body": "For longer notes, documents, or anything that should be written down. We answer within two working days.",
-          "cta": "Send an email"
         }
       }
     },
@@ -340,8 +335,9 @@
       "fields": {
         "name": "Name",
         "email": "Email",
-        "message": "Message",
-        "messagePlaceholder": "A sentence or two about what you are looking to do."
+        "phone": "Phone",
+        "message": "Reason for your message",
+        "messagePlaceholder": "Tell us briefly what you'd like help with."
       },
       "submit": "Send",
       "subjectLine": "Inquiry from NEXORA site"
@@ -416,7 +412,7 @@
   "partners": {
     "intro": {
       "eyebrow": "How We Work With Partners",
-      "body": "The value of the firm is partly the network it draws on. Rather than list names publicly — most of our partners prefer to be introduced rather than advertised — we describe the categories and the standard we hold each to. The right person for your transaction is introduced at the right moment, not a default name assigned on day one."
+      "body": "The value of the firm is partly the network it draws on. We work alongside leading institutions such as Newmark Natam, Canada Israel, Hagag Group, and Mizrahi Tefahot Bank — relationships that open opportunities most never see. The individual professionals are a quieter matter: most prefer to be introduced rather than advertised, so instead of listing names we describe the categories and the standard we hold each to. The right person for your transaction is introduced at the right moment, not a default name assigned on day one."
     },
     "categories": {
       "legal": {

@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { PLACEHOLDERS } from '@/lib/placeholders';
 import { bodyFont, headlineFont } from '@/lib/typography';
 import Arrow from './Arrow';
 
@@ -47,18 +46,16 @@ export default function CTABlock({
         <div
           className={`${body} mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5`}
         >
-          <a
-            href={PLACEHOLDERS.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label-caps pill-arrow rounded-pill inline-flex min-w-[240px] items-center justify-center border border-ink bg-ink px-8 py-3.5 text-bone transition-colors hover:border-clay hover:bg-clay"
+          <Link
+            href={`/${locale}/contact#contact-form`}
+            className="label-caps pill-arrow rounded-sharp inline-flex min-w-[240px] items-center justify-center border border-ink bg-ink px-8 py-3.5 text-bone transition-colors hover:border-clay hover:bg-clay"
           >
             <span>{tNav('consultation')}</span>
             <Arrow />
-          </a>
+          </Link>
           <Link
             href={`/${locale}/contact`}
-            className="label-caps pill-arrow rounded-pill inline-flex min-w-[200px] items-center justify-center border border-ink/40 px-8 py-3.5 text-ink transition-colors hover:border-ink hover:bg-ink/5"
+            className="label-caps pill-arrow rounded-sharp inline-flex min-w-[200px] items-center justify-center border border-ink/40 px-8 py-3.5 text-ink transition-colors hover:border-ink hover:bg-ink/5"
           >
             <span>{tNav('contact')}</span>
             <Arrow />

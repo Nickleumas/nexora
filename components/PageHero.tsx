@@ -35,7 +35,7 @@ export default function PageHero({ namespace }: { namespace: string }) {
           {t('italic')}
         </p>
 
-        <div aria-hidden="true" className="mx-auto mt-10 h-px w-12 bg-taupe" />
+        <div aria-hidden="true" className="mx-auto mt-10 h-px w-12 bg-taupe/40" />
       </div>
     </section>
   );

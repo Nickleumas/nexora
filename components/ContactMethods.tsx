@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { PLACEHOLDERS, whatsappUrl } from '@/lib/placeholders';
+import { whatsappUrl } from '@/lib/placeholders';
 import { bodyFont, headlineFont } from '@/lib/typography';
 import Arrow from './Arrow';
 
@@ -20,8 +20,8 @@ export default function ContactMethods() {
   const cards = [
     {
       key: 'schedule',
-      href: PLACEHOLDERS.calendlyUrl,
-      external: true,
+      href: '#contact-form',
+      external: false,
       title: t('items.schedule.title'),
       body: t('items.schedule.body'),
       cta: t('items.schedule.cta')
@@ -33,14 +33,6 @@ export default function ContactMethods() {
       title: t('items.whatsapp.title'),
       body: t('items.whatsapp.body'),
       cta: t('items.whatsapp.cta')
-    },
-    {
-      key: 'email',
-      href: `mailto:${PLACEHOLDERS.contactEmail}`,
-      external: false,
-      title: t('items.email.title'),
-      body: t('items.email.body'),
-      cta: t('items.email.cta')
     }
   ];
 
@@ -59,7 +51,7 @@ export default function ContactMethods() {
           <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe" />
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
+        <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2 md:gap-6 lg:gap-8">
           {cards.map((card) => (
             <a
               key={card.key}
@@ -67,7 +59,7 @@ export default function ContactMethods() {
               {...(card.external
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
-              className="group flex h-full flex-col justify-between rounded-lg border border-silver/60 bg-sand/40 p-8 transition-colors hover:border-taupe hover:bg-sand"
+              className="group flex h-full flex-col justify-between rounded-sharp border border-silver/60 bg-sand/40 p-8 transition-colors hover:border-taupe hover:bg-sand"
             >
               <div>
                 <p className={`${headline} text-xl text-ink md:text-2xl`}>

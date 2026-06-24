@@ -59,7 +59,7 @@ export default function ValueProposition() {
           {t('italic')}
         </p>
 
-        <div aria-hidden="true" className="mx-auto my-9 h-px w-12 bg-taupe" />
+        <div aria-hidden="true" className="mx-auto my-9 h-px w-12 bg-taupe/40" />
 
         <p
           className={`${body} text-ink-soft text-base leading-[1.85] md:text-lg`}

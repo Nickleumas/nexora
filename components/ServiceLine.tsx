@@ -44,7 +44,7 @@ export default function ServiceLine({
             {t('italic')}
           </p>
 
-          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe/40" />
 
           <p
             className={`${body} max-w-xl text-[15px] leading-[1.75] text-ink-soft/90 md:text-base`}

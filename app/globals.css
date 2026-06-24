@@ -46,7 +46,7 @@ body {
 }
 
 .italic-serif {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-playfair), Georgia, serif;
   font-style: italic;
   font-weight: 400;
 }

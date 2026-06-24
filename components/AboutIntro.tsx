@@ -20,7 +20,7 @@ export default function AboutIntro() {
           {t('heading')}
         </h2>
 
-        <div aria-hidden="true" className="mx-auto my-9 h-px w-12 bg-taupe" />
+        <div aria-hidden="true" className="mx-auto my-9 h-px w-12 bg-taupe/40" />
 
         <p
           className={`${headline} text-ink text-[20px] leading-[1.55] md:text-[22px]`}

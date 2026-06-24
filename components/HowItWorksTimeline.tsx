@@ -26,12 +26,12 @@ export default function HowItWorksTimeline() {
           >
             {t('italic')}
           </p>
-          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe/40" />
         </div>
 
         <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-2 md:gap-10 lg:gap-14">
           {items.map((key) => (
-            <li key={key} className="border-s-2 border-taupe ps-6">
+            <li key={key} className="border-s border-taupe/50 ps-6">
               <p className={`${body} label-caps text-clay`}>
                 {t(`items.${key}.phase`)}
               </p>

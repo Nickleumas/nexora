@@ -25,7 +25,7 @@ export default function PartnersCategories() {
           {categories.map((cat) => (
             <article
               key={cat}
-              className="rounded-lg border border-silver/60 bg-bone/60 p-8 md:p-10"
+              className="rounded-sharp border border-silver/60 bg-bone/60 p-8 md:p-10"
             >
               <p className={`${body} label-caps text-clay`}>
                 {t(`${cat}.eyebrow`)}
@@ -35,7 +35,7 @@ export default function PartnersCategories() {
               >
                 {t(`${cat}.title`)}
               </h2>
-              <div aria-hidden="true" className="my-6 h-px w-10 bg-taupe" />
+              <div aria-hidden="true" className="my-6 h-px w-10 bg-taupe/40" />
               <p
                 className={`${body} text-[15px] leading-[1.75] text-ink-soft/90`}
               >

@@ -27,7 +27,7 @@ export default function AboutPrinciples() {
           >
             {t('heading')}
           </h2>
-          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe/40" />
         </div>
 
         <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">

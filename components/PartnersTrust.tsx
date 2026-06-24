@@ -20,7 +20,7 @@ export default function PartnersTrust() {
           {t('body')}
         </p>
 
-        <div aria-hidden="true" className="mx-auto my-8 h-px w-12 bg-taupe" />
+        <div aria-hidden="true" className="mx-auto my-8 h-px w-12 bg-taupe/40" />
 
         <p className={`italic-serif text-ink-soft text-xl md:text-2xl`}>
           {t('closing')}

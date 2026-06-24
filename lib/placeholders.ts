@@ -17,14 +17,22 @@ export const PLACEHOLDERS = {
    * Interim is a luxury-grade SVG: warm sky, depth-layered city, dome of the
    * rock silhouette, olive branches.
    */
-  heroImage: '/hero-placeholder.svg',
+  heroImage: '/hero.webp',
+
+  /**
+   * Hero background video. Plays muted/looping behind the hero copy, with
+   * `heroImage` as the poster/fallback. Source is portrait (2488×3332), so it
+   * is center-cropped via object-cover on wide screens. Swap for the client's
+   * final footage when supplied.
+   */
+  heroVideo: '/intro.mp4',
 
   /**
    * Editorial split section imagery. Swap for an interior, architectural
    * detail, or property photo. Interim SVG is a warm arched villa opening
    * with a Mediterranean landscape beyond.
    */
-  editorialImage: '/arch-placeholder.svg',
+  editorialImage: '/coastline.jpg',
 
   /** TBD by client before launch. */
   calendlyUrl: 'https://calendly.com/your-handle/consultation',

@@ -24,7 +24,7 @@ export default function ContactOffices() {
           <p className={`italic-serif mt-4 text-lg text-ink-soft md:text-xl`}>
             {t('italic')}
           </p>
-          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe/40" />
         </div>
 
         <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-10">
@@ -33,7 +33,7 @@ export default function ContactOffices() {
               <p className={`${headline} text-2xl text-ink md:text-3xl`}>
                 {t(`items.${city}.city`)}
               </p>
-              <div aria-hidden="true" className="mx-auto mt-5 h-px w-8 bg-taupe" />
+              <div aria-hidden="true" className="mx-auto mt-5 h-px w-8 bg-taupe/40" />
               <p
                 className={`${body} mt-5 text-[15px] leading-[1.75] text-ink-soft/90`}
               >

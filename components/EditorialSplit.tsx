@@ -65,7 +65,7 @@ export default function EditorialSplit() {
         {/* Image panel — client can swap /public/arch-placeholder.svg for a photograph. */}
         <div className="md:col-span-5">
           <div
-            className="h-[420px] w-full bg-cover bg-center md:h-[560px] lg:h-[640px]"
+            className="h-[420px] w-full rounded-sharp bg-cover bg-center md:h-[560px] lg:h-[640px]"
             style={{ backgroundImage: `url(${PLACEHOLDERS.editorialImage})` }}
             aria-hidden="true"
           />
@@ -92,7 +92,7 @@ export default function EditorialSplit() {
             {t('body')}
           </p>
 
-          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe/40" />
 
           <ul className={`${body} space-y-6 md:space-y-7 max-w-xl`}>
             {bullets.map((b, i) => (
@@ -115,7 +115,7 @@ export default function EditorialSplit() {
 
           <Link
             href={`/${locale}/how-it-works`}
-            className={`${body} label-caps pill-arrow mt-10 inline-flex items-center rounded-pill bg-ink px-6 py-3 text-bone border border-ink transition-colors hover:bg-clay hover:border-clay`}
+            className={`${body} label-caps pill-arrow mt-10 inline-flex items-center rounded-sharp bg-ink px-6 py-3 text-bone border border-ink transition-colors hover:bg-clay hover:border-clay`}
           >
             <span>{t('cta')}</span>
             <Arrow />

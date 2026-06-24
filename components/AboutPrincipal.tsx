@@ -5,12 +5,11 @@ import { bodyFont, headlineFont } from '@/lib/typography';
 
 /**
  * Principal profile — the single highest-conversion addition per the
- * Phase 2 roadmap. Portrait placeholder on the left, named bio + italic
- * signed note + signature script on the right.
+ * Phase 2 roadmap. Portrait on the left, named bio + italic signed note +
+ * signature script on the right.
  *
- * The portrait placeholder is a warm monogram surface. When a real portrait
- * arrives, drop it in `/public/principal.jpg` and swap the <div> for an
- * <Image>.
+ * The portrait is the client photo at `/public/shaked.jpg`, with the role +
+ * name caption overlaid at the bottom-left of the frame.
  */
 export default function AboutPrincipal() {
   const t = useTranslations('about.principal');
@@ -21,19 +20,18 @@ export default function AboutPrincipal() {
   return (
     <section className="bg-sand text-ink">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-20 md:grid-cols-12 md:gap-14 md:py-28 lg:px-10 lg:py-32">
-        {/* Portrait panel — placeholder until the client provides a photo. */}
+        {/* Portrait panel — client portrait at /public/shaked.jpg. */}
         <div className="md:col-span-5">
           <div
-            aria-hidden="true"
-            className="relative h-[420px] w-full overflow-hidden bg-bone md:h-[560px] lg:h-[640px]"
+            className="relative h-[420px] w-full overflow-hidden rounded-sharp bg-bone md:h-[560px] lg:h-[640px]"
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-bone via-bone to-sand" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className={`${headline} text-[180px] leading-none text-taupe/30 md:text-[220px]`}>
-                S
-              </span>
-            </div>
-            <div className="absolute bottom-6 start-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/shaked.jpg"
+              alt="Shaked, Founder & Principal"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div aria-hidden="true" className="absolute bottom-6 start-6">
               <p className={`${body} label-caps text-clay`}>
                 {t('role')}
               </p>
@@ -60,7 +58,7 @@ export default function AboutPrincipal() {
             {t('role')}
           </p>
 
-          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe" />
+          <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe/40" />
 
           <p
             className={`${body} max-w-xl text-[15px] leading-[1.75] text-ink-soft/95 md:text-base`}
@@ -69,7 +67,7 @@ export default function AboutPrincipal() {
           </p>
 
           <div
-            className={`italic-serif mt-10 border-s-2 border-taupe ps-6 text-xl text-ink md:text-2xl`}
+            className={`italic-serif mt-10 border-s border-taupe/50 ps-6 text-xl text-ink md:text-2xl`}
           >
             {t('italicNote')}
           </div>

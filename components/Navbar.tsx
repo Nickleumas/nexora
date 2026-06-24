@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { PLACEHOLDERS } from '@/lib/placeholders';
-import { bodyFont, headlineFont } from '@/lib/typography';
+import { bodyFont } from '@/lib/typography';
 import Arrow from './Arrow';
 
 type NavLink = {
@@ -24,7 +23,6 @@ const links: NavLink[] = [
 
 export default function Navbar() {
   const t = useTranslations('nav');
-  const tBrand = useTranslations('brand');
   const tLocale = useTranslations('locale');
   const tAria = useTranslations('aria');
   const locale = useLocale();
@@ -43,7 +41,6 @@ export default function Navbar() {
   const enHref = `/en${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`;
   const heHref = `/he${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`;
 
-  const headline = headlineFont(locale);
   const body = bodyFont(locale);
 
   // The home page has a full-bleed dark hero behind the navbar, so at the top
@@ -54,7 +51,7 @@ export default function Navbar() {
 
   const topClass = 'bg-transparent border-b border-transparent text-bone';
   const scrolledClass =
-    'bg-bone/95 backdrop-blur-md border-b border-silver/50 text-ink';
+    'bg-bone/60 backdrop-blur-xl border-b border-silver/50 text-ink';
 
   return (
     <header
@@ -64,15 +61,16 @@ export default function Navbar() {
       ].join(' ')}
     >
       <nav
-        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10"
+        className="mx-auto flex h-24 max-w-7xl items-center justify-between px-6 lg:px-10"
         aria-label={tAria('primaryNav')}
         dir="ltr"
       >
         <Link
           href={`/${locale}`}
-          className={`${headline} text-xl tracking-wide hover:opacity-90 md:text-[22px]`}
+          className="inline-flex items-center hover:opacity-90"
         >
-          {tBrand('name')}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="Nexora" className="h-16 w-auto md:h-20" />
         </Link>
 
         <div
@@ -80,7 +78,7 @@ export default function Navbar() {
           dir={locale === 'he' ? 'rtl' : 'ltr'}
         >
           <ul
-            className={`${body} flex items-center gap-7 text-[13px] ${
+            className={`${body} flex items-center gap-7 text-[12px] uppercase tracking-[0.16em] ${
               showTopStyle ? 'text-bone/85' : 'text-ink/75'
             }`}
           >
@@ -139,15 +137,13 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <a
-            href={PLACEHOLDERS.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${body} label-caps pill-arrow rounded-pill border border-ink bg-ink px-5 py-2 text-bone transition-colors hover:border-clay hover:bg-clay`}
+          <Link
+            href={`/${locale}/contact#contact-form`}
+            className={`${body} label-caps pill-arrow rounded-sharp border border-ink bg-ink px-5 py-2 text-bone transition-colors hover:border-clay hover:bg-clay`}
           >
             <span>{t('consultation')}</span>
             <Arrow />
-          </a>
+          </Link>
         </div>
 
         <div className="flex items-center gap-4 lg:hidden">
@@ -305,15 +301,14 @@ export default function Navbar() {
                   עב
                 </Link>
               </div>
-              <a
-                href={PLACEHOLDERS.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${body} label-caps pill-arrow rounded-pill border border-ink bg-ink px-4 py-2 text-bone`}
+              <Link
+                href={`/${locale}/contact#contact-form`}
+                onClick={() => setMobileOpen(false)}
+                className={`${body} label-caps pill-arrow rounded-sharp border border-ink bg-ink px-4 py-2 text-bone`}
               >
                 <span>{t('consultation')}</span>
                 <Arrow />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

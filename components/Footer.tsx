@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { PLACEHOLDERS } from '@/lib/placeholders';
-import { bodyFont, headlineFont } from '@/lib/typography';
+import { bodyFont } from '@/lib/typography';
 
 type LinkKey = 'about' | 'services' | 'howItWorks' | 'partners' | 'faq' | 'contact';
 
@@ -27,7 +27,6 @@ export default function Footer() {
   const tBrand = useTranslations('brand');
   const tNav = useTranslations('nav');
   const locale = useLocale();
-  const headline = headlineFont(locale);
   const body = bodyFont(locale);
 
   const year = new Date().getFullYear();
@@ -39,9 +38,10 @@ export default function Footer() {
           <div>
             <Link
               href={`/${locale}`}
-              className={`${headline} text-xl tracking-wide md:text-2xl`}
+              className="inline-flex items-center hover:opacity-90"
             >
-              {tBrand('name')}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="Nexora" className="h-20 w-auto md:h-24" />
             </Link>
             <p className={`italic-serif mt-3 max-w-xs text-[15px] text-bone/70`}>
               {t('tagline')}

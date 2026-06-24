@@ -8,7 +8,7 @@ import {
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import {
-  Cormorant_Garamond,
+  Playfair_Display,
   Inter,
   Frank_Ruhl_Libre,
   Noto_Sans_Hebrew
@@ -17,10 +17,11 @@ import { locales, type Locale } from '@/i18n/request';
 import { PLACEHOLDERS } from '@/lib/placeholders';
 import '../globals.css';
 
-const cormorant = Cormorant_Garamond({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-cormorant',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
   display: 'swap'
 });
 
@@ -196,7 +197,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dir}
-      className={`${cormorant.variable} ${inter.variable} ${frank.variable} ${notoHebrew.variable}`}
+      className={`${playfair.variable} ${inter.variable} ${frank.variable} ${notoHebrew.variable}`}
     >
       <body className={`${bodyFont} bg-bone text-ink antialiased`}>
         <NextIntlClientProvider locale={locale} messages={messages}>

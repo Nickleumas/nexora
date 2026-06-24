@@ -24,7 +24,7 @@ const config: Config = {
         silver: '#B5A794'
       },
       fontFamily: {
-        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
+        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         'serif-he': ['var(--font-frank)', 'Georgia', 'serif'],
         'sans-he': ['var(--font-noto-he)', 'system-ui', 'sans-serif']
@@ -36,7 +36,9 @@ const config: Config = {
         'prose-tight': '680px'
       },
       borderRadius: {
-        pill: '9999px'
+        // Sharp, formal corner — used on buttons, images, and cards sitewide
+        // to match the Playfair-led type. Intentionally minimal, not pill.
+        sharp: '3px'
       }
     }
   },

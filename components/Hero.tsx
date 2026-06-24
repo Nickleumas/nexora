@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { PLACEHOLDERS } from '@/lib/placeholders';
 import { bodyFont, headlineFont } from '@/lib/typography';
@@ -22,11 +23,26 @@ export default function Hero() {
       className="relative isolate min-h-[100svh] w-full overflow-hidden"
       aria-label={tAria('hero')}
     >
-      {/* Background photo. A slow drift gives still imagery a restrained video-like presence. */}
+      {/* Background video. Autoplays muted + looping; object-cover fills the hero and
+          center-crops the portrait source on wide screens. heroImage is the poster/fallback
+          shown while it loads or if playback is unavailable. */}
+      <video
+        aria-hidden="true"
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster={PLACEHOLDERS.heroImage}
+        className="absolute inset-0 -z-20 h-full w-full scale-105 object-cover blur-[3px]"
+      >
+        <source src={PLACEHOLDERS.heroVideo} type="video/mp4" />
+      </video>
+
+      {/* Uniform dark overlay — deepens the whole hero so the type holds against the video.
+          Sits above the video but below the gradients and content. */}
       <div
         aria-hidden="true"
-        className="motion-safe:animate-[heroDrift_22s_ease-in-out_infinite_alternate] absolute -inset-4 -z-20 scale-[1.03] bg-cover bg-center"
-        style={{ backgroundImage: `url(${PLACEHOLDERS.heroImage})` }}
+        className="pointer-events-none absolute inset-0 -z-10 bg-ink/40"
       />
 
       {/* Top gradient — darkens the top 20% just enough for navbar legibility. */}
@@ -65,18 +81,16 @@ export default function Hero() {
           <div
             className={`${body} mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5 md:mt-10`}
           >
-            <a
-              href={PLACEHOLDERS.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label-caps pill-arrow inline-flex min-w-[240px] items-center justify-center rounded-pill bg-bone px-8 py-3.5 text-ink border border-bone transition-colors hover:bg-clay hover:border-clay hover:text-bone"
+            <Link
+              href={`/${locale}/contact#contact-form`}
+              className="label-caps pill-arrow inline-flex min-w-[240px] items-center justify-center rounded-sharp bg-ink px-8 py-3.5 text-bone border border-bone transition-colors hover:bg-clay hover:border-clay"
             >
               <span>{t('primaryCta')}</span>
               <Arrow />
-            </a>
+            </Link>
             <a
               href="#value"
-              className="label-caps pill-arrow inline-flex min-w-[200px] items-center justify-center rounded-pill border border-bone/60 px-8 py-3.5 text-bone transition-colors hover:border-bone hover:bg-bone/10"
+              className="label-caps pill-arrow inline-flex min-w-[200px] items-center justify-center rounded-sharp border border-bone/60 px-8 py-3.5 text-bone transition-colors hover:border-bone hover:bg-bone/10"
             >
               <span>{t('secondaryCta')}</span>
               <Arrow />
@@ -114,15 +128,6 @@ export default function Hero() {
           50% {
             transform: translateY(6px);
             opacity: 0.4;
-          }
-        }
-
-        @keyframes heroDrift {
-          0% {
-            transform: scale(1.03) translate3d(-0.7%, -0.4%, 0);
-          }
-          100% {
-            transform: scale(1.08) translate3d(0.7%, 0.4%, 0);
           }
         }
       `}</style>
