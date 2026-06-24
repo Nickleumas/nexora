@@ -41,7 +41,7 @@ export default function Footer() {
               className="inline-flex items-center hover:opacity-90"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Nexora" className="h-20 w-auto md:h-24" />
+              <img src="/footerlogo.jpg" alt="Nexora" className="h-20 w-auto md:h-24" />
             </Link>
             <p className={`italic-serif mt-3 max-w-xs text-[15px] text-bone/70`}>
               {t('tagline')}
