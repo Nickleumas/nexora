@@ -118,11 +118,8 @@ export async function generateMetadata({
       }
     },
     icons: {
-      icon: [
-        { url: '/icon.svg', type: 'image/svg+xml' },
-        { url: '/favicon.ico', sizes: 'any' }
-      ],
-      apple: [{ url: '/apple-icon.png', sizes: '180x180' }]
+      icon: [{ url: '/faviconnexora.svg', type: 'image/svg+xml' }],
+      apple: [{ url: '/faviconnexora.svg' }]
     },
     formatDetection: {
       email: false,
@@ -158,7 +155,7 @@ export default async function LocaleLayout({
     '@type': 'RealEstateAgent',
     name: 'NEXORA',
     url: `${SITE_URL}/${locale}`,
-    logo: `${SITE_URL}/icon.svg`,
+    logo: `${SITE_URL}/logo.png`,
     image: `${SITE_URL}/og-image.svg`,
     description:
       locale === 'he'
