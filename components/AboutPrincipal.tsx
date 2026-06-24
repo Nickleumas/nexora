@@ -23,7 +23,7 @@ export default function AboutPrincipal() {
         {/* Portrait panel — client portrait at /public/shaked.jpg. */}
         <div className="md:col-span-5">
           <div
-            className="relative h-[420px] w-full overflow-hidden rounded-sharp bg-bone md:h-[560px] lg:h-[640px]"
+            className="relative h-[420px] w-full overflow-hidden rounded-sharp border border-silver/60 bg-bone md:h-[560px] lg:h-[640px]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

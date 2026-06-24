@@ -70,7 +70,7 @@ export default function Navbar() {
           className="inline-flex items-center hover:opacity-90"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Nexora" className="h-16 w-auto md:h-20" />
+          <img src="/logo.png" alt="Nexora" className="h-16 w-auto rounded-sharp border border-silver/60 md:h-20" />
         </Link>
 
         <div

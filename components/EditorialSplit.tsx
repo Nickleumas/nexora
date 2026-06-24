@@ -65,7 +65,7 @@ export default function EditorialSplit() {
         {/* Image panel — client can swap /public/arch-placeholder.svg for a photograph. */}
         <div className="md:col-span-5">
           <div
-            className="h-[420px] w-full rounded-sharp bg-cover bg-center md:h-[560px] lg:h-[640px]"
+            className="h-[420px] w-full rounded-sharp border border-silver/60 bg-cover bg-center md:h-[560px] lg:h-[640px]"
             style={{ backgroundImage: `url(${PLACEHOLDERS.editorialImage})` }}
             aria-hidden="true"
           />
