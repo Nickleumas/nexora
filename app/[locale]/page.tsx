@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import HeroIntro from '@/components/HeroIntro';
 import TrustBar from '@/components/TrustBar';
 import ValueProposition from '@/components/ValueProposition';
 import EditorialSplit from '@/components/EditorialSplit';
@@ -22,6 +23,7 @@ export default function HomePage({
       <Navbar />
       <main id="top">
         <Hero />
+        <HeroIntro />
         <TrustBar />
         <ValueProposition />
         <EditorialSplit />
