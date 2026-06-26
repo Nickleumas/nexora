@@ -44,10 +44,6 @@ export default function AboutPrincipal() {
 
         {/* Copy panel */}
         <div className="md:col-span-7 md:ps-6 lg:ps-12">
-          <p className={`${body} label-caps mb-5 text-clay`}>
-            {t('eyebrow')}
-          </p>
-
           <p
             className={`${headline} text-ink text-3xl leading-[1.2] tracking-tight md:text-4xl lg:text-5xl`}
           >

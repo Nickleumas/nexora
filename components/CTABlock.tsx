@@ -31,8 +31,6 @@ export default function CTABlock({
   return (
     <section className={`${background} text-ink`}>
       <div className="mx-auto max-w-4xl px-6 py-20 text-center md:py-28 lg:px-10">
-        <p className={`${body} label-caps mb-5 text-clay`}>{t('eyebrow')}</p>
-
         <p
           className={`${headline} text-ink mx-auto max-w-2xl text-3xl leading-[1.15] tracking-tight md:text-4xl lg:text-[44px]`}
         >

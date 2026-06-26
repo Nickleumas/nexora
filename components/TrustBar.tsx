@@ -18,9 +18,6 @@ export default function TrustBar() {
   return (
     <section className="bg-ink text-bone">
       <div className="mx-auto max-w-7xl px-6 py-14 md:py-16 lg:px-10">
-        <p className={`${body} label-caps mb-8 text-center text-taupe md:mb-10`}>
-          {t('eyebrow')}
-        </p>
         <ul className="mx-auto grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-3 md:gap-8 lg:gap-12">
           {items.map((key) => (
             <li key={key} className="text-center">

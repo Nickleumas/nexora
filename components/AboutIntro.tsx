@@ -12,8 +12,6 @@ export default function AboutIntro() {
   return (
     <section className="bg-bone text-ink">
       <div className="mx-auto max-w-prose-tight px-6 pb-24 pt-4 text-center md:pb-32">
-        <p className={`${body} label-caps mb-5 text-clay`}>{t('eyebrow')}</p>
-
         <h2
           className={`${headline} text-ink text-3xl leading-[1.15] md:text-4xl lg:text-[40px]`}
         >

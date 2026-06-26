@@ -42,7 +42,7 @@ export default function ValueProposition() {
   }, []);
 
   return (
-    <section id="value" className="bg-bone text-ink" aria-labelledby="value-eyebrow">
+    <section id="value" className="bg-bone text-ink">
       <div
         ref={ref}
         className={[
@@ -51,10 +51,6 @@ export default function ValueProposition() {
           inView ? 'opacity-100 translate-y-0 motion-fade--in' : 'opacity-0 translate-y-4'
         ].join(' ')}
       >
-        <p id="value-eyebrow" className={`${body} label-caps text-clay mb-5`}>
-          {t('eyebrow')}
-        </p>
-
         <p className={`italic-serif text-ink-soft text-lg md:text-xl`}>
           {t('italic')}
         </p>

@@ -15,7 +15,6 @@ export default function HowItWorksTimeline() {
     <section className="bg-bone text-ink">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <p className={`${body} label-caps mb-5 text-clay`}>{t('eyebrow')}</p>
           <h2
             className={`${headline} text-ink text-3xl leading-[1.15] tracking-tight md:text-4xl lg:text-5xl`}
           >

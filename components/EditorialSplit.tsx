@@ -74,8 +74,6 @@ export default function EditorialSplit() {
         {/* Copy panel */}
         {/* ps-* = padding-inline-start; flips automatically in RTL. */}
         <div className="md:col-span-7 md:ps-6 lg:ps-12">
-          <p className={`${body} label-caps text-clay mb-5`}>{t('eyebrow')}</p>
-
           <h2
             className={`${headline} text-ink text-3xl md:text-4xl lg:text-5xl leading-[1.15] tracking-tight`}
           >
