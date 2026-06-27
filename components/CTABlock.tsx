@@ -15,10 +15,12 @@ import Arrow from './Arrow';
  */
 export default function CTABlock({
   namespace = 'cta',
-  variant = 'sand'
+  variant = 'sand',
+  hideContact = false
 }: {
   namespace?: string;
   variant?: 'sand' | 'bone';
+  hideContact?: boolean;
 }) {
   const t = useTranslations(namespace);
   const tNav = useTranslations('nav');
@@ -51,13 +53,15 @@ export default function CTABlock({
             <span>{tNav('consultation')}</span>
             <Arrow />
           </Link>
-          <Link
-            href={`/${locale}/contact`}
-            className="label-caps pill-arrow rounded-sharp inline-flex min-w-[200px] items-center justify-center border border-ink/40 px-8 py-3.5 text-ink transition-colors hover:border-ink hover:bg-ink/5"
-          >
-            <span>{tNav('contact')}</span>
-            <Arrow />
-          </Link>
+          {!hideContact ? (
+            <Link
+              href={`/${locale}/contact`}
+              className="label-caps pill-arrow rounded-sharp inline-flex min-w-[200px] items-center justify-center border border-ink/40 px-8 py-3.5 text-ink transition-colors hover:border-ink hover:bg-ink/5"
+            >
+              <span>{tNav('contact')}</span>
+              <Arrow />
+            </Link>
+          ) : null}
         </div>
       </div>
     </section>

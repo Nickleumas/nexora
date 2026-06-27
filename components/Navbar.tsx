@@ -91,9 +91,14 @@ export default function Navbar() {
                     href={href}
                     aria-current={isCurrent ? 'page' : undefined}
                     className={[
-                      'transition-colors',
-                      showTopStyle ? 'hover:text-bone' : 'hover:text-ink',
-                      isCurrent && (showTopStyle ? 'text-bone' : 'text-ink')
+                      'transition-colors underline-offset-[6px]',
+                      isCurrent
+                        ? showTopStyle
+                          ? 'text-bone underline decoration-1 decoration-taupe'
+                          : 'text-clay underline decoration-1 decoration-clay'
+                        : showTopStyle
+                          ? 'hover:text-bone'
+                          : 'hover:text-ink'
                     ]
                       .filter(Boolean)
                       .join(' ')}
@@ -270,7 +275,7 @@ export default function Navbar() {
                       href={href}
                       onClick={() => setMobileOpen(false)}
                       aria-current={isCurrent ? 'page' : undefined}
-                      className={`block ${isCurrent ? 'text-ink' : ''}`}
+                      className={`block ${isCurrent ? 'text-clay underline decoration-1 decoration-clay underline-offset-[6px]' : ''}`}
                     >
                       {t(l.key)}
                     </Link>

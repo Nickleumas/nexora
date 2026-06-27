@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { PLACEHOLDERS } from '@/lib/placeholders';
 import { bodyFont } from '@/lib/typography';
@@ -28,6 +29,8 @@ export default function Footer() {
   const tNav = useTranslations('nav');
   const locale = useLocale();
   const body = bodyFont(locale);
+  const pathname = usePathname();
+  const pathWithoutLocale = pathname.replace(/^\/(en|he)(?=\/|$)/, '') || '/';
 
   const year = new Date().getFullYear();
 
@@ -51,16 +54,24 @@ export default function Footer() {
           <nav aria-label={t('nav')}>
             <p className={`${body} label-caps text-taupe`}>{t('linksHeading')}</p>
             <ul className={`${body} mt-5 space-y-3 text-sm text-bone/80`}>
-              {linkKeys.map((l) => (
-                <li key={l.key}>
-                  <Link
-                    href={`/${locale}${l.path}`}
-                    className="transition-colors hover:text-bone"
-                  >
-                    {tNav(l.key)}
-                  </Link>
-                </li>
-              ))}
+              {linkKeys.map((l) => {
+                const isCurrent = pathWithoutLocale === l.path;
+                return (
+                  <li key={l.key}>
+                    <Link
+                      href={`/${locale}${l.path}`}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={
+                        isCurrent
+                          ? 'text-taupe underline decoration-1 decoration-taupe underline-offset-[6px]'
+                          : 'transition-colors hover:text-bone'
+                      }
+                    >
+                      {tNav(l.key)}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

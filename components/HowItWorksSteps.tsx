@@ -42,11 +42,16 @@ export default function HowItWorksSteps() {
                 >
                   {t(`${key}.title`)}
                 </h3>
-                <p
-                  className={`${body} mt-4 max-w-2xl text-[15px] leading-[1.75] text-ink-soft/90 md:text-base`}
-                >
-                  {t(`${key}.body`)}
-                </p>
+                <div className="mt-4 max-w-2xl space-y-4">
+                  {(t.raw(`${key}.body`) as string[]).map((paragraph, j) => (
+                    <p
+                      key={j}
+                      className={`${body} text-[15px] leading-[1.75] text-ink-soft/90 md:text-base`}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
             </li>
           ))}

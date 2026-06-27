@@ -124,170 +124,173 @@
     "cta": "Return to homepage"
   },
   "cta": {
-    "eyebrow": "Begin a Conversation",
-    "headline": "One call, no sales pitch.",
-    "italic": "We will tell you plainly whether we are the right fit."
+    "eyebrow": "",
+    "headline": "Let's Start with a Conversation.",
+    "italic": "During our first meeting, we'll get to know you, understand your goals, and honestly tell you whether we're the right fit for your needs."
   },
   "aboutHero": {
-    "eyebrow": "Invest. Relocate. Expand.",
-    "headline": "Helping Jews worldwide build their next chapter in Israel & Miami.",
-    "italic": "Private A to Z guidance."
+    "eyebrow": "Invest. Relocate. Grow.",
+    "headline": "Helping Jewish families, entrepreneurs, and investors around the world build their next chapter in Israel and Miami.",
+    "italic": "Private, discreet, end-to-end advisory."
   },
   "about": {
     "intro": {
-      "eyebrow": "From the Founder",
-      "heading": "Why NEXORA exists.",
-      "body": "For me, NEXORA is about much more than real estate or relocation. It was built from a deeper mission, helping Jewish individuals, families, and entrepreneurs from around the world find places where they can feel safe, connected, and truly at home. Today, I help members of our community navigate life-changing moves to Israel or Miami through trusted A to Z guidance, whether that includes relocation, real estate, business opportunities, financing, investor visas, or building an entirely new chapter. In a world where many Jewish families are searching for stronger communities, greater security, and a true sense of belonging, NEXORA was created to make that journey personal, strategic, and never taken alone.",
-      "closing": "Sometimes the right move is not just about where you live. It is about where you feel you belong."
+      "eyebrow": "",
+      "heading": "Why NEXORA Exists",
+      "body": [
+        "NEXORA was founded on the belief that relocating to a new country, acquiring real estate, or expanding a business is about far more than completing a transaction. These are defining moments that shape the next chapter of your life.",
+        "I work with Jewish individuals, families, and entrepreneurs who are building a future in Israel or Miami. Some are making Aliyah, others are investing, expanding their businesses, or establishing a new base for themselves and their families.",
+        "Our role is to bring every part of the journey under one roof: relocation, real estate, business opportunities, financing, investor visas, and access to the right professionals at every stage. Our goal is not simply to complete a transaction, but to help you make informed decisions with confidence and peace of mind.",
+        "Today, more Jewish families than ever are looking for places where they can feel secure, connected, and part of a strong community while building their future.",
+        "That is why NEXORA exists: to provide thoughtful, discreet, and highly personal guidance from the first conversation to long after your move is complete."
+      ],
+      "closing": "Sometimes the most important decision is not where you live, but where you choose to build your future."
     },
     "principal": {
-      "eyebrow": "The Principal",
+      "eyebrow": "",
       "name": "Shaked",
-      "role": "Founder & Principal",
-      "bio": "For the past seven years I have worked in digital marketing and website development, with a focus on real estate and finance. Today I work with international clients who want to invest in Israel, relocate, or build a business here. I become your single, trusted point of contact for everything: real estate for investment or living; financing and tailored financial solutions; direct access to Israel's leading companies and opportunities; full A to Z guidance from paperwork to the closing of your next property or business deal; and strategic planning for entering the Israeli market. I work closely with leading companies such as Newmark Natam, Canada Israel, and Hagag Group, and with major banks such as Mizrahi Tefahot, giving my clients access to opportunities most people never see. My goal is simple: a complete, seamless experience under one roof, with no confusion, no running between professionals, and no costly mistakes. If you are based abroad and considering investing in Israel, relocating, or expanding here, this may be exactly the connection you have been looking for.",
-      "signature": "Shaked",
-      "italicNote": "I answer the phone when my clients call. That is the service."
+      "role": "Founder",
+      "bio": [
+        "For the past seven years, I have worked in digital strategy, web development, and alongside companies in the real estate and financial sectors. Along the way, I built a trusted network of developers, financial institutions, banks, and professionals across Israel.",
+        "Today, I advise Jewish clients from around the world who are investing in Israel, relocating, or expanding their business activities. I serve as their single point of contact, coordinating every aspect of the process from strategic planning through execution.",
+        "My work includes identifying real estate opportunities, arranging financing, connecting clients with trusted professionals, coordinating legal and financial advisors, and ensuring that every stage moves forward efficiently and seamlessly. Instead of managing multiple advisors independently, my clients benefit from one coordinated process and one trusted relationship.",
+        "Over the years, I have established working relationships with leading organizations, including Newmark Natam, Canada Israel, Hagag Group, and Mizrahi Tefahot Bank. These relationships provide my clients with access to opportunities, people, and resources that are often unavailable through traditional channels.",
+        "My goal is simple: to transform a complex process into one that feels clear, efficient, and well managed through personal guidance from beginning to end.",
+        "The greatest value I can offer is knowing that you have one trusted advisor who understands the full picture and is committed to protecting your interests every step of the way."
+      ],
+      "signature": "Shaked"
     },
     "principles": {
-      "eyebrow": "What Guides Us",
-      "heading": "Three commitments.",
+      "eyebrow": "",
+      "heading": "Our Three Commitments",
       "items": {
         "one": {
-          "title": "Community before transactions",
-          "body": "At NEXORA, we work with people, not files. Every family, investor, or entrepreneur we guide becomes part of a trusted global Jewish network built on relationships, discretion, and long-term support."
+          "title": "People Before Transactions",
+          "body": "At NEXORA, we work with people, not transactions. Every family, investor, and entrepreneur who chooses to work with us becomes part of a trusted global Jewish network built on long-term relationships, discretion, and trust."
         },
         "two": {
-          "title": "Clarity before relocation",
-          "body": "Every move begins with understanding your goals, your family, your lifestyle, and your vision. Before discussing properties, visas, or business opportunities, we build the right strategy for your next chapter."
+          "title": "Clarity Before Decisions",
+          "body": "Every engagement begins with understanding your goals, priorities, and long-term vision. Before discussing properties, visas, or business opportunities, we build the right strategy for your next chapter."
         },
         "three": {
-          "title": "Security before opportunity",
-          "body": "For many in our community, relocation is about more than investment. It is about belonging, safety, and building a future in places like Miami or Israel where you can feel connected, supported, and truly at home."
+          "title": "Security Before Everything Else",
+          "body": "For many of our clients, relocating to a new country is about far more than an investment or a change of address. It is a decision about family, community, and the future. Our role is to help you build that future in a place where you can feel secure, connected, and truly at home."
         }
       }
     },
     "closingNote": {
-      "eyebrow": "A Final Note",
-      "body": "You can read about the process on the following pages. But the most important thing we offer is difficult to put on a page: someone on your side of the table, in a journey that otherwise expects you to find your own way."
+      "eyebrow": "",
+      "body": [
+        "You can explore our process, services, and approach throughout this website.",
+        "But ultimately, the true value of NEXORA is not found in documents or checklists. It is found in having a trusted advisor who understands the journey, represents your interests, and stands beside you every step of the way"
+      ]
     }
   },
   "howItWorksHero": {
-    "eyebrow": "The Process",
-    "headline": "Five measured stages, one prepared team.",
-    "italic": "From the first conversation to long after the close."
+    "eyebrow": "Our Process",
+    "headline": "Five Steps. One Trusted Relationship.",
+    "italic": "From the first conversation to long after the transaction is complete."
   },
   "howItWorks": {
     "intro": {
-      "eyebrow": "Overview",
-      "body": "Every engagement begins the same way and follows the same arc. The content varies — what you are buying, where, under what structure — but the sequence is consistent. Predictability is the point."
+      "eyebrow": "",
+      "body": "Every client comes to us with different goals, but our approach remains the same. We guide you through every stage of the journey, from understanding your objectives to providing ongoing support long after the transaction has closed."
     },
     "steps": {
       "one": {
         "number": "01",
-        "title": "The first conversation",
-        "body": "Before anything is searched, we spend time understanding what you are trying to accomplish — the position, the timeframe, the constraints, and the appetites you actually hold."
+        "title": "The First Conversation",
+        "body": [
+          "Before we begin searching for properties or exploring opportunities, we take the time to understand you. We discuss your goals, priorities, budget, timeline, and long-term vision.",
+          "At this stage, we do not present properties or make recommendations. We listen first, then build the right strategy."
+        ]
       },
       "two": {
         "number": "02",
-        "title": "A mandate, privately written",
-        "body": "A short memo documenting what we agreed — the scope, the geography, the structure, the budget envelope, and the criteria for a yes. This is the reference document we both work against. It is revised only on purpose."
+        "title": "Defining the Strategy",
+        "body": [
+          "Following our initial conversation, we prepare a clear framework that outlines your objectives, preferred locations, budget, and the criteria that will guide every decision moving forward.",
+          "This framework becomes the foundation for the entire engagement."
+        ]
       },
       "three": {
         "number": "03",
-        "title": "Sourcing and first-pass judgment",
-        "body": "On-market and off-market opportunities, filtered through the criteria in the memo and our own knowledge of the relevant buildings, streets, and operators. You see curated material with commentary, not a feed."
+        "title": "Sourcing and Evaluating Opportunities",
+        "body": [
+          "We identify both on-market and off-market opportunities and carefully evaluate them against the strategy we've established together.",
+          "Rather than overwhelming you with options, we present a carefully selected shortlist, supported by our market knowledge and professional judgment."
+        ]
       },
       "four": {
         "number": "04",
-        "title": "Diligence, assembled under one file",
-        "body": "Survey, title, legal, tax, zoning, and where appropriate architectural and engineering review — pulled together and summarized for a decision. We handle the coordination; you see the conclusions and the trade-offs."
+        "title": "Due Diligence",
+        "body": [
+          "Once the right opportunity has been identified, we coordinate every aspect of the due diligence process, including legal review, taxation, title verification, valuation, planning and zoning, and, where appropriate, engineering and architectural assessments.",
+          "We coordinate the professionals involved so you can make informed decisions with confidence."
+        ]
       },
       "five": {
         "number": "05",
-        "title": "Structure, close, and the days after",
-        "body": "Deal structure shaped around your position rather than a template. Closing counsel engaged. Post-close coordination — renovation, operations, tenant search, or exit planning — continues under the same relationship. The phone stays on."
-      }
-    },
-    "timeline": {
-      "eyebrow": "Typical Timeline",
-      "heading": "A calendar most clients can plan against.",
-      "italic": "Figures below are typical; specific mandates vary.",
-      "items": {
-        "one": {
-          "phase": "Weeks 1–2",
-          "title": "First conversation through mandate memo",
-          "body": "Two or three exchanges, a written scope, a shared understanding of what a yes looks like."
-        },
-        "two": {
-          "phase": "Weeks 2–8",
-          "title": "Sourcing and initial review",
-          "body": "First qualified properties surface. Some clients find their fit here; some want to see more before moving."
-        },
-        "three": {
-          "phase": "Weeks 6–12",
-          "title": "Diligence and structuring",
-          "body": "On a chosen property, the diligence pack assembles and a closing structure is built."
-        },
-        "four": {
-          "phase": "Weeks 10–16",
-          "title": "Close and handover",
-          "body": "Signed, funded, keys. Post-close work continues depending on what the property is for."
-        }
+        "title": "Closing and Beyond",
+        "body": [
+          "We remain by your side through every stage of the transaction and continue to support you well after closing.",
+          "Whether you need renovation oversight, property management, leasing assistance, business support, or guidance on your next move, we remain your trusted point of contact."
+        ]
       }
     }
   },
   "servicesHero": {
-    "eyebrow": "What We Handle",
-    "headline": "Three service lines. One relationship.",
-    "italic": "Acquisition, disposition, and what happens after."
+    "eyebrow": "",
+    "headline": "Three Areas of Expertise. One Trusted Advisor.",
+    "italic": "Real estate, relocation, and business expansion, delivered through a single, personalized advisory relationship."
   },
   "services": {
     "intro": {
-      "eyebrow": "Scope",
-      "body": "Every client is different. What does not change is the posture: one advisor, one point of contact, a network already in place. The three lines below describe what that looks like in practice."
+      "eyebrow": "",
+      "body": "Every client has different goals, but our approach remains the same: one trusted point of contact, personal guidance, and an established network of professionals working on your behalf. Here's what that looks like in practice."
     },
     "acquisition": {
-      "eyebrow": "01 · Acquisition Advisory",
-      "heading": "Finding, diligencing, and closing the right property.",
-      "italic": "From the first brief to the keys in hand.",
-      "body": "Most clients arrive with an acquisition in mind — a primary residence, a pied-à-terre, an investment holding, or the physical footprint for a business. We take the brief, translate it into a written mandate, and work the mandate as long as it takes.",
+      "eyebrow": "",
+      "heading": "01 | Property Acquisition Advisory",
+      "italic": "From defining your goals to receiving the keys.",
+      "body": "Whether you're purchasing a primary residence, a vacation home, an investment property, or commercial real estate, we guide you through every stage of the acquisition process, from identifying the right opportunity to closing the transaction.",
       "items": {
-        "one": "On-market and off-market sourcing, filtered through our own judgment",
-        "two": "Neighborhood, building, and operator-level context before you visit",
-        "three": "Full diligence pack: legal, tax, survey, zoning, architectural where relevant",
-        "four": "Deal structure — entity, financing, currency — shaped around your position",
-        "five": "Coordination of closing counsel, escrow, notarization, and funds transfer"
+        "one": "On-market and off-market property sourcing tailored to your objectives.",
+        "two": "In-depth insight into neighborhoods, buildings, and local market dynamics before you visit a property.",
+        "three": "Coordination of legal, planning, valuation, tax, and due diligence reviews.",
+        "four": "Structuring the transaction around your financial, ownership, and financing needs.",
+        "five": "Full coordination with attorneys, banks, notaries, and every professional involved through closing."
       }
     },
     "sellSide": {
-      "eyebrow": "02 · Sell-Side Representation",
-      "heading": "Discreet dispositions to qualified buyers only.",
-      "italic": "When the moment arrives to sell, quietly.",
-      "body": "For clients holding property in Israel who want to exit without a public process, we represent privately — surfacing qualified buyers through our network rather than an open-market listing. Pricing is supported by comparable closed transactions, not public asking prices.",
+      "eyebrow": "",
+      "heading": "02 | Seller Representation",
+      "italic": "Discreet sales to qualified buyers.",
+      "body": "When it's time to sell, discretion matters. Rather than exposing your property to the broader market, we present it privately to a carefully selected network of qualified buyers whose profiles align with the opportunity.",
       "items": {
-        "one": "Pre-listing market review and a defensible private price",
-        "two": "Buyer qualification — financing confirmed, intent verified, counsel retained",
-        "three": "Narrative, photography, and viewings calibrated to a small, serious audience",
-        "four": "Negotiation and diligence management through to closing",
-        "five": "Coordinated tax planning with your existing advisors where applicable"
+        "one": "Valuation and pricing based on comparable transactions and market data.",
+        "two": "Access to financially qualified and verified buyers.",
+        "three": "Strategic positioning and presentation of the property.",
+        "four": "Negotiation management and full transaction support through closing.",
+        "five": "Coordination with your legal and tax advisors whenever required."
       }
     },
     "operational": {
-      "eyebrow": "03 · Operational Services",
-      "heading": "The years between acquisition and exit.",
-      "italic": "When owning in Israel should feel no different than owning at home.",
-      "body": "For owners who are not on the ground, the period between close and exit is where most of the day-to-day friction accumulates. We carry that friction on our side so the asset performs without becoming a second job for you.",
+      "eyebrow": "",
+      "heading": "03 | Post-Purchase Advisory",
+      "italic": "So your property works for you, even when you're away.",
+      "body": "For clients living outside Israel, our role continues long after closing. We oversee the ongoing management of your property, allowing you to enjoy the benefits of ownership without the day-to-day complexity.",
       "items": {
-        "one": "Renovation and construction oversight with vetted contractors",
-        "two": "Rental placement, management, and tenant relations",
-        "three": "Property maintenance, utilities, and municipal coordination",
-        "four": "Business entity services — incorporation, bookkeeping, compliance touchpoints",
-        "five": "Quiet, periodic exit planning — so selling is never a panic decision"
+        "one": "Renovation oversight and coordination with contractors and consultants.",
+        "two": "Tenant sourcing, leasing, and ongoing property management.",
+        "three": "Property maintenance, utilities, and coordination with local authorities.",
+        "four": "Company formation, bookkeeping, and regulatory compliance where required.",
+        "five": "Long-term planning for a future sale or exit strategy"
       }
     }
   },
   "contactHero": {
-    "eyebrow": "Begin a Conversation",
+    "eyebrow": "",
     "headline": "Start with a call.",
     "italic": "One conversation, no sales pitch. We will tell you plainly if we are the right fit."
   },
@@ -309,21 +312,21 @@
       }
     },
     "offices": {
-      "eyebrow": "Presence",
-      "heading": "Where we work from.",
-      "italic": "We come to you. The offices are the reference points, not the appointment.",
+      "eyebrow": "",
+      "heading": "Where We Work",
+      "italic": "Our advisory services are not limited by geography. Most of the process is managed remotely, with in-person meetings available in Israel or Miami whenever appropriate.",
       "items": {
-        "telAviv": {
-          "city": "Tel Aviv",
-          "note": "The operational base — most diligence, negotiations, and closings route through here."
-        },
-        "jerusalem": {
-          "city": "Jerusalem",
-          "note": "A second office and the primary presence for clients focused on the city and its surrounding communities."
+        "israel": {
+          "city": "Israel",
+          "note": "We support clients throughout Israel, from property acquisitions and Aliyah planning to business expansion, financing solutions, and connecting you with the right professionals at every stage."
         },
         "miami": {
           "city": "Miami",
-          "note": "For first meetings, follow-ups, and clients building roots in South Florida or moving between hemispheres."
+          "note": "We advise clients relocating to Miami, investing in South Florida, or establishing a new home or business presence, with access to our trusted local network of professionals and partners."
+        },
+        "world": {
+          "city": "Clients Around the World",
+          "note": "Many of our clients are based in the United States, Canada, Europe, and beyond. Our process is designed to work seamlessly across borders, allowing most of the engagement to take place remotely, with in-person meetings whenever they add value."
         }
       }
     },
@@ -344,7 +347,7 @@
     }
   },
   "faqHero": {
-    "eyebrow": "Frequently Asked",
+    "eyebrow": "",
     "headline": "The questions clients ask before the first call.",
     "italic": "If yours is not listed, ask us directly."
   },
@@ -405,7 +408,7 @@
     }
   },
   "partnersHero": {
-    "eyebrow": "The Room",
+    "eyebrow": "",
     "headline": "Professionals who close quietly.",
     "italic": "Vetted through repeat work, introduced when the moment asks for them."
   },

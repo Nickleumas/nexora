@@ -35,7 +35,7 @@ export default function AboutPage({
         <AboutPrincipal />
         <AboutPrinciples />
         <AboutClosing />
-        <CTABlock variant="bone" />
+        <CTABlock variant="bone" hideContact />
       </main>
       <Footer />
       <FloatingWhatsApp />

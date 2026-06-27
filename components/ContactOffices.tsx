@@ -9,7 +9,7 @@ export default function ContactOffices() {
   const headline = headlineFont(locale);
   const body = bodyFont(locale);
 
-  const cities = ['telAviv', 'jerusalem', 'miami'] as const;
+  const cities = ['israel', 'miami', 'world'] as const;
 
   return (
     <section className="bg-sand text-ink">

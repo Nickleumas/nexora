@@ -6,7 +6,6 @@ import PageHero from '@/components/PageHero';
 import CTABlock from '@/components/CTABlock';
 import HowItWorksIntro from '@/components/HowItWorksIntro';
 import HowItWorksSteps from '@/components/HowItWorksSteps';
-import HowItWorksTimeline from '@/components/HowItWorksTimeline';
 import { pageMetadata } from '@/lib/pageMetadata';
 import type { Locale } from '@/i18n/request';
 
@@ -36,8 +35,7 @@ export default function HowItWorksPage({
         <PageHero namespace="howItWorksHero" />
         <HowItWorksIntro />
         <HowItWorksSteps />
-        <HowItWorksTimeline />
-        <CTABlock />
+        <CTABlock hideContact />
       </main>
       <Footer />
       <FloatingWhatsApp />

@@ -30,9 +30,11 @@ export default function ServiceLine({
     <section className={`${background} text-ink`}>
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-20 md:grid-cols-12 md:gap-14 md:py-28 lg:px-10 lg:py-32">
         <div className="md:col-span-5">
-          <p className={`${body} label-caps mb-5 text-clay`}>
-            {t('eyebrow')}
-          </p>
+          {t('eyebrow') ? (
+            <p className={`${body} label-caps mb-5 text-clay`}>
+              {t('eyebrow')}
+            </p>
+          ) : null}
 
           <h2
             className={`${headline} text-ink text-3xl leading-[1.15] tracking-tight md:text-4xl lg:text-5xl`}

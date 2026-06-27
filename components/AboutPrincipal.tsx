@@ -4,18 +4,16 @@ import { useLocale, useTranslations } from 'next-intl';
 import { bodyFont, headlineFont } from '@/lib/typography';
 
 /**
- * Principal profile — the single highest-conversion addition per the
- * Phase 2 roadmap. Portrait on the left, named bio + italic signed note +
- * signature script on the right.
- *
- * The portrait is the client photo at `/public/shaked.jpg`, with the role +
- * name caption overlaid at the bottom-left of the frame.
+ * Principal profile — portrait on the left, named bio + signature on the
+ * right. The portrait is the client photo at `/public/shaked.jpg`, with the
+ * role + name caption overlaid at the bottom-left of the frame.
  */
 export default function AboutPrincipal() {
   const t = useTranslations('about.principal');
   const locale = useLocale();
   const headline = headlineFont(locale);
   const body = bodyFont(locale);
+  const bio = t.raw('bio') as string[];
 
   return (
     <section className="bg-sand text-ink">
@@ -28,7 +26,7 @@ export default function AboutPrincipal() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/shaked.jpg"
-              alt="Shaked, Founder & Principal"
+              alt="Shaked, Founder"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div aria-hidden="true" className="absolute bottom-6 start-6">
@@ -56,19 +54,18 @@ export default function AboutPrincipal() {
 
           <div aria-hidden="true" className="my-8 h-px w-12 bg-taupe/40" />
 
-          <p
-            className={`${body} max-w-xl text-[15px] leading-[1.75] text-ink-soft/95 md:text-base`}
-          >
-            {t('bio')}
-          </p>
-
-          <div
-            className={`italic-serif mt-10 border-s border-taupe/50 ps-6 text-xl text-ink md:text-2xl`}
-          >
-            {t('italicNote')}
+          <div className="max-w-xl space-y-4">
+            {bio.map((paragraph, i) => (
+              <p
+                key={i}
+                className={`${body} text-[15px] leading-[1.75] text-ink-soft/95 md:text-base`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
-          <p className={`${headline} mt-6 text-2xl text-ink-soft md:text-3xl`}>
+          <p className={`${headline} mt-10 text-2xl text-ink-soft md:text-3xl`}>
             — {t('signature')}
           </p>
         </div>

@@ -8,6 +8,7 @@ export default function AboutIntro() {
   const locale = useLocale();
   const headline = headlineFont(locale);
   const body = bodyFont(locale);
+  const paragraphs = t.raw('body') as string[];
 
   return (
     <section className="bg-bone text-ink">
@@ -20,11 +21,16 @@ export default function AboutIntro() {
 
         <div aria-hidden="true" className="mx-auto my-9 h-px w-12 bg-taupe/40" />
 
-        <p
-          className={`${headline} text-ink text-[20px] leading-[1.55] md:text-[22px]`}
-        >
-          {t('body')}
-        </p>
+        <div className="space-y-6">
+          {paragraphs.map((paragraph, i) => (
+            <p
+              key={i}
+              className={`${headline} text-ink text-[20px] leading-[1.55] md:text-[22px]`}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
         <p className={`${body} label-caps mt-10 text-ink-soft/75`}>
           {t('closing')}
