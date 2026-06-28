@@ -27,11 +27,8 @@ export default function PartnersCategories() {
               key={cat}
               className="rounded-sharp border border-silver/60 bg-bone/60 p-8 md:p-10"
             >
-              <p className={`${body} label-caps text-clay`}>
-                {t(`${cat}.eyebrow`)}
-              </p>
               <h2
-                className={`${headline} mt-4 text-2xl leading-[1.2] text-ink md:text-3xl`}
+                className={`${headline} text-2xl leading-[1.2] text-ink md:text-3xl`}
               >
                 {t(`${cat}.title`)}
               </h2>

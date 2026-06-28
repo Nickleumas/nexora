@@ -129,9 +129,12 @@
     "italic": "During our first meeting, we'll get to know you, understand your goals, and honestly tell you whether we're the right fit for your needs."
   },
   "aboutHero": {
-    "eyebrow": "Invest. Relocate. Grow.",
+    "eyebrow": "",
     "headline": "Helping Jewish families, entrepreneurs, and investors around the world build their next chapter in Israel and Miami.",
-    "italic": "Private, discreet, end-to-end advisory."
+    "italic": [
+      "Invest. Relocate. Grow.",
+      "Private, discreet, end-to-end advisory."
+    ]
   },
   "about": {
     "intro": {
@@ -187,9 +190,12 @@
     }
   },
   "howItWorksHero": {
-    "eyebrow": "Our Process",
+    "eyebrow": "",
     "headline": "Five Steps. One Trusted Relationship.",
-    "italic": "From the first conversation to long after the transaction is complete."
+    "italic": [
+      "Our Process",
+      "From the first conversation to long after the transaction is complete."
+    ]
   },
   "howItWorks": {
     "intro": {
