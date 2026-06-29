@@ -23,7 +23,7 @@ export default function PageHero({ namespace }: { namespace: string }) {
     <section className="bg-bone text-ink">
       <div className="mx-auto max-w-5xl px-6 pb-14 pt-32 text-center md:pb-20 md:pt-40 lg:px-10 lg:pb-24 lg:pt-44">
         <h1
-          className={`${headline} text-ink mx-auto max-w-4xl text-4xl leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-[72px]`}
+          className={`${headline} text-ink mx-auto max-w-4xl text-3xl leading-[1.1] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl`}
         >
           {t('headline')}
         </h1>
