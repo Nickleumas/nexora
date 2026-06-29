@@ -12,18 +12,15 @@ const KEYS = [
   'five',
   'six',
   'seven',
-  'eight',
-  'nine',
-  'ten',
-  'eleven',
-  'twelve'
+  'eight'
 ] as const;
 
 /**
  * Editorial FAQ accordion — one open at a time, hairline separators, no
  * bracketed-icon chrome. Uses native <button>/aria-expanded so it stays
  * keyboard-navigable and semantic. The corresponding FAQPage JSON-LD lives
- * on the page wrapper.
+ * on the page wrapper. Each answer may be a single string or an array of
+ * paragraphs.
  */
 export default function FaqAccordion() {
   const t = useTranslations('faq.items');
@@ -40,6 +37,8 @@ export default function FaqAccordion() {
             const isOpen = open === key;
             const qId = `faq-q-${key}`;
             const aId = `faq-a-${key}`;
+            const answerRaw = t.raw(`${key}.a`);
+            const answer = Array.isArray(answerRaw) ? answerRaw : [answerRaw];
             return (
               <li key={key}>
                 <h3 id={qId}>
@@ -73,11 +72,16 @@ export default function FaqAccordion() {
                   hidden={!isOpen}
                   className="pb-7"
                 >
-                  <p
-                    className={`${body} max-w-2xl text-[15px] leading-[1.8] text-ink-soft/90 md:text-base`}
-                  >
-                    {t(`${key}.a`)}
-                  </p>
+                  {answer.map((paragraph, i) => (
+                    <p
+                      key={i}
+                      className={`${body} max-w-2xl text-[15px] leading-[1.8] text-ink-soft/90 md:text-base ${
+                        i > 0 ? 'mt-4' : ''
+                      }`}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </li>
             );

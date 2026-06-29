@@ -354,101 +354,104 @@
   },
   "faqHero": {
     "eyebrow": "",
-    "headline": "The questions clients ask before the first call.",
-    "italic": "If yours is not listed, ask us directly."
+    "headline": "Questions Clients Ask Before the First Conversation",
+    "italic": "If your question isn't listed here, we'd be happy to answer it personally."
   },
   "faq": {
     "intro": {
-      "eyebrow": "Before We Speak",
-      "body": "The following are the questions we hear most often from American clients considering a purchase, a sale, or an operating presence in Israel. The answers are a starting point. The better version of each is a conversation, because the specifics of your situation change the answer."
+      "eyebrow": "",
+      "body": "These are the questions we hear most often from families, investors, and entrepreneurs considering a move, an investment, or expanding their presence in Israel. Every answer is simply a starting point, because every client's circumstances, goals, and priorities are different."
     },
     "items": {
       "one": {
-        "q": "Do I need to be Israeli or Jewish to purchase property in Israel?",
-        "a": "No. Israel permits property ownership by foreign nationals in most cases. Certain state-owned or cooperative land parcels carry eligibility requirements, but the vast majority of private urban and suburban property is available to any qualified buyer. We clarify eligibility as part of early diligence."
+        "q": "Are you a real estate brokerage?",
+        "a": "No. We provide end-to-end advisory services throughout the entire process. Real estate is only one part of what we do. Our role is to understand your goals, develop the right strategy, coordinate the professionals involved, and represent your interests every step of the way."
       },
       "two": {
-        "q": "Can I purchase remotely from the United States?",
-        "a": "Yes. A remote purchase is executed via limited power of attorney to Israeli counsel, with all documents reviewed and signed at US notary and apostilled as required. We coordinate the entire chain. Many of our closings occur without the buyer setting foot on the property until after the deal is signed — though we never recommend it unless it genuinely cannot be otherwise."
+        "q": "Do you only work with clients who are making Aliyah?",
+        "a": "No. We also advise investors, business owners, and families who divide their time between Israel and other countries. Every engagement is tailored to the client's specific objectives."
       },
       "three": {
-        "q": "What are the typical closing costs?",
-        "a": "Purchase tax on the buyer side ranges materially with property value and residency status. Foreign buyers are generally taxed at higher brackets than domestic primary residents. Legal fees typically run 0.5% to 1.5% of purchase price. Additional costs include survey, registration, and brokerage where applicable. A full cost-stack memo is part of our standard diligence package."
+        "q": "Are all the properties you present publicly listed?",
+        "a": "Not always. In addition to properties available on the open market, we also evaluate private opportunities available through our professional network. Every opportunity is carefully selected based on the strategy we establish together."
       },
       "four": {
-        "q": "What financing is available to foreign buyers?",
-        "a": "Israeli banks will lend to foreign buyers, typically at 50% to 60% loan-to-value depending on the lender, the property, and the borrower's profile. US-based financing against Israeli property is less common and usually more expensive. We introduce to two or three appropriate lenders once we understand the mandate."
+        "q": "Who coordinates all of the professionals involved in the process?",
+        "a": "We do. Rather than asking you to manage attorneys, banks, accountants, and other advisors independently, we coordinate the entire process and ensure that every decision is made with the full picture in mind."
       },
       "five": {
-        "q": "How does Aliyah status change the picture?",
-        "a": "Materially. New immigrants qualify for a reduced purchase-tax bracket on a primary residence for a defined period. Additional tax and mortgage concessions exist. We coordinate with immigration counsel as part of diligence when status is in motion."
+        "q": "What happens after the transaction is complete?",
+        "a": "Our relationship doesn't end at closing. When needed, we continue to assist with property management, renovations, leasing, ongoing operations, and planning your next move."
       },
       "six": {
-        "q": "What taxes apply to ongoing ownership and to an eventual sale?",
-        "a": "Ongoing ownership attracts property taxes (arnona) levied municipally, plus a small set of utility and communal fees. On sale, capital gains treatment (mas shevach) applies with exemptions, timing rules, and currency considerations that your US tax position interacts with. We coordinate with your US counsel and Israeli tax counsel through the lifecycle, not only at sale."
+        "q": "Do you work with every client who contacts you?",
+        "a": "No. We intentionally limit the number of clients we work with so we can provide the level of personal attention and availability each engagement deserves. If we believe we're not the right fit, we'll tell you from the very beginning."
       },
       "seven": {
-        "q": "Do I need an Israeli attorney, and do you recommend one?",
-        "a": "Yes, every transaction requires Israeli real estate counsel. We introduce to attorneys we have worked with over multiple closings — selected for the transaction at hand, not the same name every time. You retain counsel directly; we coordinate alongside."
+        "q": "What makes NEXORA different?",
+        "a": "We focus on far more than the transaction itself. We oversee the entire process, coordinate every professional involved, and provide long-term strategic guidance designed around your goals and best interests."
       },
       "eight": {
-        "q": "Which neighborhoods and cities do you focus on?",
-        "a": "Tel Aviv and Jerusalem are the operational cores. We also regularly transact in Herzliya, Ra'anana, Netanya, Caesarea, and selected moshavim and communal settlements. When a mandate calls for somewhere we do not know deeply, we say so and bring in a local partner rather than pretend otherwise."
-      },
-      "nine": {
-        "q": "Can you oversee a renovation after the purchase?",
-        "a": "Yes. We project-manage renovations under a separate scope of work, with vetted contractors, architects, and interior designers. The oversight is structured so you receive weekly progress and cost reporting without having to run the project yourself."
-      },
-      "ten": {
-        "q": "What is your fee structure?",
-        "a": "We charge a fixed engagement fee rather than a percentage of transaction value, so our incentive is not to push the number higher. The fee is disclosed at engagement and does not move based on outcome. For operational services, we charge monthly or per engagement, depending on the scope."
-      },
-      "eleven": {
-        "q": "Do you represent sellers as well as buyers?",
-        "a": "Yes. We handle discreet sell-side mandates for clients who want to exit privately, without a public listing. Sell-side work is a separate engagement and is conducted with the same posture as our buy-side work."
-      },
-      "twelve": {
-        "q": "How do we begin?",
-        "a": "An introductory call — ninety minutes, by video, at a time that suits you. No material exchange beforehand. If we are the right fit, we write the engagement memo. If we are not, we say so and point you in a better direction."
+        "q": "Do you work with clients who live outside Israel?",
+        "a": [
+          "Yes. Many of our clients are based in the United States, Canada, Europe, and other parts of the world.",
+          "Our process is designed to work seamlessly across borders, allowing you to move forward with confidence while receiving personal guidance every step of the way."
+        ]
       }
     }
   },
   "partnersHero": {
     "eyebrow": "",
-    "headline": "Professionals who close quietly.",
-    "italic": "Vetted through repeat work, introduced when the moment asks for them."
+    "headline": "Our Network of Experts",
+    "italic": "The right professionals, at the right time."
   },
   "partners": {
     "intro": {
-      "eyebrow": "How We Work With Partners",
-      "body": "The value of the firm is partly the network it draws on. We work alongside leading institutions such as Newmark Natam, Canada Israel, Hagag Group, and Mizrahi Tefahot Bank — relationships that open opportunities most never see. The individual professionals are a quieter matter: most prefer to be introduced rather than advertised, so instead of listing names we describe the categories and the standard we hold each to. The right person for your transaction is introduced at the right moment, not a default name assigned on day one."
+      "eyebrow": "",
+      "body": [
+        "One of NEXORA's greatest strengths is the network of trusted professionals we have built over the years.",
+        "We work alongside leading organizations, including Newmark Natam, Canada Israel, Hagag Group, and Mizrahi Tefahot Bank, as well as carefully selected attorneys, accountants, appraisers, architects, engineers, and other specialists.",
+        "For every client and every engagement, we assemble the right team based on your objectives, the complexity of the transaction, and your specific needs."
+      ]
     },
     "categories": {
       "legal": {
-        "eyebrow": "01 · Legal Counsel",
-        "title": "Attorneys across real estate, tax, and immigration.",
-        "body": "Israeli real estate counsel for acquisition and disposition, Israeli tax counsel for structure and planning, immigration counsel where Aliyah or visa status is part of the picture. All have worked with cross-border clients for years; all are selected for the matter at hand rather than assigned by default."
+        "eyebrow": "",
+        "title": "Legal Advisory",
+        "body": [
+          "Experienced attorneys specializing in real estate, taxation, and immigration.",
+          "We work with legal professionals who regularly advise on both domestic and cross-border transactions, selecting the right team based on the unique requirements of each client."
+        ]
       },
       "financial": {
-        "eyebrow": "02 · Financial & Currency",
-        "title": "Banking, lending, and FX partners.",
-        "body": "Israeli banks for mortgage origination, private banks for account relationships, currency specialists for material dollar-to-shekel conversions, and accountants for both sides of the Atlantic. Each relationship has been worked through multiple transactions."
+        "eyebrow": "",
+        "title": "Finance & Funding",
+        "body": [
+          "Banks, financing specialists, foreign exchange advisors, and accountants in Israel and abroad.",
+          "We help structure financing solutions, coordinate fund transfers, and ensure the financial aspects of every transaction are managed efficiently."
+        ]
       },
       "technical": {
-        "eyebrow": "03 · Technical Review",
-        "title": "Surveyors, inspectors, architects, engineers.",
-        "body": "Physical diligence is not optional. We work with surveyors and building inspectors for every meaningful property, and architects and structural engineers when a renovation, addition, or change of use is contemplated. You see the reports; we coordinate the scope and the timing."
+        "eyebrow": "",
+        "title": "Due Diligence",
+        "body": [
+          "Professional due diligence is an essential part of every important decision.",
+          "We coordinate appraisers, engineers, architects, and building inspectors, bringing together every review required so you can move forward with confidence."
+        ]
       },
       "build": {
-        "eyebrow": "04 · Build & Design",
-        "title": "Contractors, interior, and landscape.",
-        "body": "For clients undertaking work after the close, we work with a small set of general contractors, interior designers, and landscape architects whose standards match the clients we place with them. We structure the contracts to protect the client, not the builder."
+        "eyebrow": "",
+        "title": "Renovation & Project Management",
+        "body": [
+          "Our support continues long after the transaction has closed.",
+          "When needed, we connect clients with trusted contractors, architects, interior designers, and other specialists, while overseeing the process through completion."
+        ]
       }
     },
     "trust": {
-      "eyebrow": "A Note on Names",
-      "body": "Many of the professionals we work with do not advertise and prefer to take work by introduction. Publishing their names here would reduce the value of the network rather than promote it. When you engage, you are introduced to the appropriate person directly — with context from us and the assumption that the relationship continues with or without our presence.",
-      "closing": "The room is real. The introduction is the point."
+      "eyebrow": "",
+      "body": "The Right Team Makes All the Difference.",
+      "closing": "At every stage of the journey, we introduce you to the professionals best suited to your needs, ensuring every detail is handled by the right expert, at the right time."
     }
   }
 }

@@ -18,11 +18,7 @@ const FAQ_KEYS = [
   'five',
   'six',
   'seven',
-  'eight',
-  'nine',
-  'ten',
-  'eleven',
-  'twelve'
+  'eight'
 ] as const;
 
 export async function generateMetadata({
@@ -45,14 +41,17 @@ export default async function FaqPage({
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_KEYS.map((key) => ({
-      '@type': 'Question',
-      name: t(`${key}.q`),
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: t(`${key}.a`)
-      }
-    }))
+    mainEntity: FAQ_KEYS.map((key) => {
+      const answer = t.raw(`${key}.a`);
+      return {
+        '@type': 'Question',
+        name: t(`${key}.q`),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: Array.isArray(answer) ? answer.join('\n\n') : answer
+        }
+      };
+    })
   };
 
   return (
