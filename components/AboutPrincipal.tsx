@@ -27,10 +27,10 @@ export default function AboutPrincipal() {
             <img
               src="/shaked.jpg"
               alt="Shaked, Founder"
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
             <div aria-hidden="true" className="absolute bottom-6 start-6">
-              <p className={`${body} label-caps text-clay`}>
+              <p className={`${body} label-caps text-ink`}>
                 {t('role')}
               </p>
               <p className={`${headline} mt-1 text-2xl text-ink md:text-3xl`}>
