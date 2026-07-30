@@ -52,7 +52,15 @@ export const PLACEHOLDERS = {
   contactEmail: 'shaked.realestate.tlv@gmail.com',
 
   /** Production URL, used in sitemap and OG metadata. Set at deploy time. */
-  siteUrl: 'https://nexoraco.org'
+  siteUrl: 'https://nexoraco.org',
+
+  /**
+   * n8n PRODUCTION webhook that receives contact-form submissions and routes
+   * them onward (to Google Sheets). Unlike the test url, this works
+   * continuously once the n8n workflow is set to Active — no re-arming needed.
+   */
+  contactWebhookUrl:
+    'https://wahnishway.app.n8n.cloud/webhook/edb23dec-a970-4ab0-ba69-129bfa2247ee'
 } as const;
 
 export const whatsappUrl = (message?: string): string => {

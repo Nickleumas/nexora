@@ -340,7 +340,9 @@
       "eyebrow": "Or Send A Note",
       "heading": "Write to us directly.",
       "italic": "A few lines is enough. We read every one.",
-      "note": "This form opens your email client with the message prefilled. Submissions will route to our inbox automatically in a later phase.",
+      "note": "Your message is sent directly to our team. We reply as soon as we can.",
+      "success": "Thank you. Your message has been received, and we will be in touch shortly.",
+      "error": "Something went wrong while sending. Please try again, or reach us on WhatsApp or by email.",
       "fields": {
         "name": "Name",
         "email": "Email",
