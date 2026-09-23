@@ -21,7 +21,10 @@ const config: Config = {
         // Darker warm brown — accent bands, pull-quote backgrounds.
         clay: '#8C7252',
         // Hairline color, warm-toned to replace the old cool silver.
-        silver: '#B5A794'
+        silver: '#B5A794',
+        // Muted brick for form validation errors. The palette has no red, and
+        // clay text on bone is too low-contrast (≈3.9:1) for small error copy.
+        brick: '#8A3A2B'
       },
       fontFamily: {
         serif: ['var(--font-playfair)', 'Georgia', 'serif'],

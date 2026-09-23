@@ -8,7 +8,14 @@ import { bodyFont } from '@/lib/typography';
 import Arrow from './Arrow';
 
 type NavLink = {
-  key: 'about' | 'services' | 'howItWorks' | 'partners' | 'faq' | 'contact';
+  key:
+    | 'about'
+    | 'services'
+    | 'howItWorks'
+    | 'partners'
+    | 'faq'
+    | 'contact'
+    | 'intake';
   path: string;
 };
 
@@ -18,7 +25,8 @@ const links: NavLink[] = [
   { key: 'howItWorks', path: '/how-it-works' },
   { key: 'partners', path: '/partners' },
   { key: 'faq', path: '/faq' },
-  { key: 'contact', path: '/contact' }
+  { key: 'contact', path: '/contact' },
+  { key: 'intake', path: '/intake' }
 ];
 
 export default function Navbar() {
