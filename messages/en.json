@@ -25,6 +25,10 @@
     "contact": {
       "title": "Contact",
       "description": "Begin with a conversation. Schedule a consultation, message directly, or reach us by email. No sales pitch."
+    },
+    "intake": {
+      "title": "Let's Get to Know You",
+      "description": "A short pre-call questionnaire so we can prepare for our conversation and focus on what matters most to you."
     }
   },
   "brand": {
@@ -37,6 +41,7 @@
     "partners": "Partners",
     "faq": "FAQ",
     "contact": "Contact",
+    "intake": "Before Your Call",
     "consultation": "Schedule Consultation",
     "menuLabel": "Menu",
     "closeMenu": "Close menu"
@@ -454,6 +459,232 @@
       "eyebrow": "",
       "body": "The Right Team Makes All the Difference.",
       "closing": "At every stage of the journey, we introduce you to the professionals best suited to your needs, ensuring every detail is handled by the right expert, at the right time."
+    }
+  },
+  "intakeHero": {
+    "eyebrow": "",
+    "headline": "NEXORA | Let's Get to Know You",
+    "italic": "To help us understand your needs and tailor the right support for you, we'd love to learn a little about you before our call."
+  },
+  "intake": {
+    "requiredNote": "Fields marked * are required.",
+    "progress": {
+      "stepOf": "Step {current} of {total}",
+      "label": "Form progress"
+    },
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "submit": "Submit",
+      "submitting": "Sending…"
+    },
+    "otherPlaceholder": "Please tell us more",
+    "errors": {
+      "required": "This field is required.",
+      "choose": "Please choose an option.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number.",
+      "submit": "We couldn't send your details just now. Please try again in a moment, or write to us at <mail>{email}</mail>."
+    },
+    "thankYou": "Thank you for taking a few minutes to tell us about yourself. We'll review your information before our call so that, when we speak, we can focus on what truly matters to you and explore how NEXORA can make your move and transition to life in Israel simpler and smoother.",
+    "steps": {
+      "about": {
+        "title": "A Little About You"
+      },
+      "process": {
+        "title": "Where Are You in the Process?"
+      },
+      "help": {
+        "title": "How Can We Help?"
+      },
+      "property": {
+        "title": "If You're Looking for a Home in Israel"
+      },
+      "lifestyle": {
+        "title": "Let's Understand How You Want to Live in Israel"
+      },
+      "contact": {
+        "title": "Contact Details"
+      }
+    },
+    "fields": {
+      "full_name": {
+        "label": "Full name"
+      },
+      "age": {
+        "label": "Age"
+      },
+      "family_status": {
+        "label": "Family status",
+        "options": {
+          "single": "Single",
+          "couple": "Couple",
+          "family_with_children": "Family with children",
+          "other": "Other"
+        }
+      },
+      "children_ages": {
+        "label": "If you are moving with children, how old are they?"
+      },
+      "country": {
+        "label": "Country"
+      },
+      "city": {
+        "label": "City"
+      },
+      "occupation": {
+        "label": "What do you currently do?",
+        "options": {
+          "employed": "Employed",
+          "self_employed": "Self-employed / Business owner",
+          "entrepreneur": "Entrepreneur",
+          "investor": "Investor",
+          "retired": "Retired",
+          "other": "Other"
+        }
+      },
+      "field_of_work": {
+        "label": "Field of work, if you'd like to share"
+      },
+      "reason_for_israel": {
+        "label": "What is bringing you to Israel?",
+        "options": {
+          "aliyah": "Aliyah",
+          "family": "Family",
+          "work_business": "Work / Business",
+          "investment": "Investment",
+          "lifestyle_change": "Lifestyle change",
+          "part_of_year": "Spending part of the year in Israel",
+          "other": "Other"
+        }
+      },
+      "community_in_israel": {
+        "label": "Do you already have family, friends, or a community in Israel?",
+        "options": {
+          "yes": "Yes",
+          "no": "No",
+          "few": "A few"
+        }
+      },
+      "community_area": {
+        "label": "If yes, in which area?"
+      },
+      "situation": {
+        "label": "Which best describes your current situation?",
+        "hint": "You may select more than one option.",
+        "options": {
+          "planning_aliyah": "I am planning to make Aliyah",
+          "in_aliyah_process": "I am currently in the Aliyah process",
+          "made_aliyah": "I have already made Aliyah",
+          "looking_property": "I am looking for a property in Israel",
+          "found_property": "I have already found a property and need representation",
+          "own_property": "I already own a property in Israel",
+          "exploring": "I am still exploring my options"
+        }
+      },
+      "move_timeline": {
+        "label": "When are you planning to move?",
+        "options": {
+          "asap": "As soon as possible",
+          "within_3_months": "Within 3 months",
+          "3_to_6_months": "3–6 months",
+          "6_to_12_months": "6–12 months",
+          "over_a_year": "More than a year from now",
+          "undecided": "We haven't decided yet"
+        }
+      },
+      "support_areas": {
+        "label": "In which areas would you like support?",
+        "hint": "You may select more than one option.",
+        "options": {
+          "aliyah_documents": "Aliyah documentation",
+          "government_authorities": "Dealing with government authorities",
+          "oleh_benefits": "Oleh benefits and National Insurance",
+          "bank_account": "Opening a bank account",
+          "health_fund": "Registering with a health fund",
+          "home_utilities": "Home utilities and services",
+          "schools": "Schools and kindergartens",
+          "finding_property": "Finding a property",
+          "representation": "Representation for a real estate transaction on a property I have already found",
+          "property_management": "Property management",
+          "not_sure": "I'm not yet sure exactly what I'll need"
+        }
+      },
+      "find_property": {
+        "label": "Would you like NEXORA to find a property for you?",
+        "options": {
+          "yes": "Yes",
+          "found_need_representation": "I have already found a property and only need representation",
+          "already_own": "I already own a property",
+          "not_relevant": "Not relevant at the moment"
+        }
+      },
+      "property_purpose": {
+        "label": "What is the purpose of the property?",
+        "options": {
+          "primary_residence": "Primary residence",
+          "investment": "Investment property",
+          "second_home": "Second home in Israel",
+          "rental": "Rental",
+          "undecided": "We haven't decided yet"
+        }
+      },
+      "preferred_area": {
+        "label": "Which area would you like to live in?",
+        "toggle": "We're not sure yet and would appreciate guidance"
+      },
+      "budget": {
+        "label": "What is your approximate budget?",
+        "toggle": "I'd prefer to discuss this during the call"
+      },
+      "priorities": {
+        "label": "When you imagine your life in Israel, what matters most to you?",
+        "hint": "Select the things that are most important to you.",
+        "options": {
+          "family": "Being close to family",
+          "community": "Community",
+          "schools": "Good schools",
+          "beach": "Proximity to the beach",
+          "city_life": "City life",
+          "quiet_neighborhood": "A quiet, family-friendly neighborhood",
+          "culture_social": "Restaurants, culture, and social life",
+          "synagogues": "Synagogues and community life",
+          "business_access": "Easy access to Tel Aviv / Jerusalem / business centers",
+          "nature": "Nature and open spaces",
+          "public_transport": "Public transportation",
+          "other": "Other"
+        }
+      },
+      "lifestyle": {
+        "label": "What kind of lifestyle are you looking for in Israel?"
+      },
+      "excitement": {
+        "label": "What excites you most about moving to Israel?"
+      },
+      "concerns": {
+        "label": "What concerns you most about the move?"
+      },
+      "off_plate": {
+        "label": "If NEXORA could take one thing off your plate right now, what would you want it to be?"
+      },
+      "about_you": {
+        "label": "What would you like us to know about you before we speak?",
+        "hint": "Anything that will help us better understand you, your family, and what matters most to you."
+      },
+      "phone": {
+        "label": "Phone / WhatsApp"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "contact_method": {
+        "label": "Preferred method of contact",
+        "options": {
+          "whatsapp": "WhatsApp",
+          "phone": "Phone",
+          "email": "Email"
+        }
+      }
     }
   }
 }

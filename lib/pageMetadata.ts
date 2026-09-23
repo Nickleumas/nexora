@@ -18,7 +18,14 @@ export async function pageMetadata({
   path
 }: {
   locale: Locale;
-  pageKey: 'about' | 'services' | 'howItWorks' | 'partners' | 'faq' | 'contact';
+  pageKey:
+    | 'about'
+    | 'services'
+    | 'howItWorks'
+    | 'partners'
+    | 'faq'
+    | 'contact'
+    | 'intake';
   path: string;
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: `meta.${pageKey}` });

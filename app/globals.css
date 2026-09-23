@@ -91,6 +91,82 @@ body {
   opacity: 0.6;
 }
 
+/* ---------------------------------------------------------------------------
+   Pre-call intake form (components/IntakeForm.tsx)
+   Custom radios / checkboxes. Everything is logical-property based so the
+   controls, spacing and focus rings mirror correctly in RTL.
+--------------------------------------------------------------------------- */
+.intake-choice {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  /* Centres the control on the first line of a 1.5rem line-height label. */
+  margin-block-start: 0.1875rem;
+  border: 1px solid var(--clay);
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+.intake-choice[type='radio'] {
+  border-radius: 9999px;
+}
+.intake-choice[type='radio']:checked {
+  background-image: radial-gradient(
+    circle,
+    var(--clay) 0,
+    var(--clay) 4px,
+    transparent 4.5px
+  );
+}
+.intake-choice[type='checkbox'] {
+  border-radius: 2px;
+}
+.intake-choice[type='checkbox']:checked {
+  background-color: var(--clay);
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.5l2.5 2.5 4.5-5.5' stroke='%23F2EBDD' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.intake-choice:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* Honeypot: off-screen (not display:none, which some bots skip). */
+.intake-hp {
+  position: absolute;
+  inset-inline-start: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Heading receives programmatic focus on step change; no ring needed. */
+.intake-focus-target:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intake-fade {
+    animation: intake-fade 0.35s ease both;
+  }
+  .intake-progress-fill {
+    transition: width 0.4s ease;
+  }
+  @keyframes intake-fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-fade,
   .motion-fade--in,
