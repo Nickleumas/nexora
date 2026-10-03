@@ -345,8 +345,8 @@
       "eyebrow": "Or Send A Note",
       "heading": "Write to us directly.",
       "italic": "A few lines is enough. We read every one.",
-      "note": "Your message is sent directly to our team. We reply as soon as we can.",
-      "success": "Thank you. Your message has been received, and we will be in touch shortly.",
+      "note": "Submitting opens your email application with this note ready to send to us.",
+      "success": "Your email application should now be open with this note ready to send. Please review it and press send to reach us.",
       "error": "Something went wrong while sending. Please try again, or reach us on WhatsApp or by email.",
       "fields": {
         "name": "Name",
@@ -479,6 +479,8 @@
       "submitting": "Sending…"
     },
     "otherPlaceholder": "Please tell us more",
+    "emailSubject": "NEXORA Pre-Call Intake",
+    "mailtoNote": "Submitting opens your email application with your answers ready to send to us. Please check that it sent — if nothing opened, you're welcome to write to us directly instead.",
     "errors": {
       "required": "This field is required.",
       "choose": "Please choose an option.",
