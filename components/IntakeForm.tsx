@@ -1,9 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode
+} from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { PLACEHOLDERS } from '@/lib/placeholders';
-import { buildMailto } from '@/lib/mailto';
 import { headlineFont } from '@/lib/typography';
 import {
   INTAKE_STEPS,
@@ -17,32 +22,24 @@ import {
 import Arrow from './Arrow';
 import IntakeField, { type FieldError } from './IntakeField';
 
-type Status = 'idle' | 'success' | 'error';
+type Status = 'idle' | 'submitting' | 'success' | 'error';
+
+const SUBMIT_TIMEOUT_MS = 20_000;
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// "full_name" -> "Full name" — used to label the fallback email body below.
-const prettifyKey = (key: string): string => {
-  const words = key.split('_');
-  return `${words[0].charAt(0).toUpperCase()}${words[0].slice(1)} ${words
-    .slice(1)
-    .join(' ')}`.trim();
-};
-
 /**
  * Multi-step pre-call intake form, shared by /en/intake and /he/intake.
  *
  * - Structure: `lib/intakeSchema.ts`. Copy: `messages/*.json` → `intake`.
- * - `canonical` is the English option labels; answers are built in English
- *   regardless of locale so the team sees consistent values either way.
- *
- * TEMPORARY: no webhook is connected (the n8n workflow is being rebuilt —
- * see lib/placeholders.ts). Submitting opens the visitor's email client via
- * `mailto:` with every non-empty answer listed in the body, rather than
- * posting the flat JSON payload anywhere. Swap back to a fetch() POST of
- * `buildPayload(values, canonical)` once a webhook URL is available again.
+ * - `canonical` is the English option labels; answers are always sent to the
+ *   webhook in English so the team sees consistent values in either locale.
+ * - On submit, a single flat JSON object is POSTed to
+ *   `PLACEHOLDERS.formWebhookUrl` — the same n8n webhook the Contact form
+ *   uses. The payload's `source` field tells the n8n workflow which form
+ *   it came from.
  */
 export default function IntakeForm({
   canonical
@@ -72,6 +69,7 @@ export default function IntakeForm({
   const index = foundIndex === -1 ? 0 : foundIndex;
   const step = steps[index];
   const isLast = index === steps.length - 1;
+  const isSubmitting = status === 'submitting';
 
   // After a step change or a successful submit, move focus (and scroll) to the
   // new content so keyboard and screen-reader users land at the top of it.
@@ -115,7 +113,7 @@ export default function IntakeForm({
     setStepId(steps[index - 1].id);
   };
 
-  const submit = () => {
+  const submit = async () => {
     // Honeypot: real visitors never see or fill this field. If it has a value,
     // pretend everything worked and drop the submission without telling the bot.
     if (trap) {
@@ -124,25 +122,40 @@ export default function IntakeForm({
       return;
     }
 
-    const to = PLACEHOLDERS.contactEmail?.trim();
-    if (!to) {
+    setStatus('submitting');
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () => controller.abort(),
+      SUBMIT_TIMEOUT_MS
+    );
+    try {
+      const res = await fetch(PLACEHOLDERS.formWebhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          ...buildPayload(values, canonical),
+          locale,
+          source: 'nexora-intake-form',
+          submittedAt: new Date().toISOString()
+        })
+      });
+      if (!res.ok) throw new Error(`Webhook responded with ${res.status}`);
+      moveFocus.current = true;
+      setStatus('success');
+    } catch (err) {
+      console.error('[intake] Submission failed:', err);
       setStatus('error');
-      return;
+    } finally {
+      window.clearTimeout(timer);
     }
-
-    const payload = buildPayload(values, canonical);
-    const lines = Object.entries(payload)
-      .filter(([, value]) => value)
-      .map(([key, value]) => `${prettifyKey(key)}: ${value}`);
-    window.location.href = buildMailto(to, t('emailSubject'), lines.join('\n'));
-    moveFocus.current = true;
-    setStatus('success');
   };
 
   // Enter inside a text field lands here too, so it advances the wizard the
   // same way the Next button does.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const found = validateStep(step, values);
     if (Object.keys(found).length > 0) {
@@ -153,7 +166,7 @@ export default function IntakeForm({
     setErrors({});
 
     if (isLast) {
-      submit();
+      void submit();
       return;
     }
     setStatus('idle');
@@ -179,9 +192,6 @@ export default function IntakeForm({
             className="italic-serif mx-auto max-w-2xl text-2xl leading-snug text-ink md:text-[1.75rem]"
           >
             {t('thankYou')}
-          </p>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-ink-soft/80">
-            {t('mailtoNote')}
           </p>
         </div>
       </div>
@@ -292,7 +302,12 @@ export default function IntakeForm({
           — flex follows the page direction, so this mirrors in Hebrew. */}
       <div className="mt-12 flex items-center justify-between gap-4">
         {index > 0 ? (
-          <button type="button" onClick={goBack} className={secondaryBtn}>
+          <button
+            type="button"
+            onClick={goBack}
+            disabled={isSubmitting}
+            className={secondaryBtn}
+          >
             <span className="inline-flex -scale-x-100" aria-hidden="true">
               <Arrow />
             </span>
@@ -302,8 +317,14 @@ export default function IntakeForm({
           <span />
         )}
 
-        <button type="submit" className={primaryBtn}>
-          <span>{isLast ? t('nav.submit') : t('nav.next')}</span>
+        <button type="submit" disabled={isSubmitting} className={primaryBtn}>
+          <span>
+            {isLast
+              ? isSubmitting
+                ? t('nav.submitting')
+                : t('nav.submit')
+              : t('nav.next')}
+          </span>
           <Arrow />
         </button>
       </div>

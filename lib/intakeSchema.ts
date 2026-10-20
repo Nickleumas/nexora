@@ -11,7 +11,7 @@
  * To reword the form, edit the messages files. To add / remove / reorder a
  * question or option, edit this file (and add the matching message keys).
  *
- * Field ids double as the JSON keys in `buildPayload`'s output below.
+ * Field ids double as the JSON keys sent to the webhook.
  */
 
 export type Values = Record<string, string | string[]>;
@@ -319,12 +319,11 @@ export function validateStep(
 }
 
 /**
- * Builds a flat key/value payload: one key per field, always present so a
- * receiving sheet (or the temporary mailto fallback — see
- * components/IntakeForm.tsx) has stable columns. Answers are built as the
- * ENGLISH option labels (via `canonical`, the `en` messages) whichever
- * language the visitor used, so the team sees consistent values. Multi-select
- * answers are joined with "; ". Skipped / hidden fields are empty strings.
+ * Builds the flat webhook payload: one key per field, always present so the
+ * receiving sheet has stable columns. Answers are sent as the ENGLISH option
+ * labels (via `canonical`, the `en` messages) whichever language the visitor
+ * used, so the team sees consistent values. Multi-select answers are joined
+ * with "; ". Skipped / hidden fields are empty strings.
  */
 export type CanonicalFields = Record<
   string,

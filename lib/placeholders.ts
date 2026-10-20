@@ -52,15 +52,15 @@ export const PLACEHOLDERS = {
   contactEmail: 'shaked.realestate.tlv@gmail.com',
 
   /** Production URL, used in sitemap and OG metadata. Set at deploy time. */
-  siteUrl: 'https://nexoraco.org'
+  siteUrl: 'https://nexoraco.org',
 
   /**
-   * The n8n webhook that used to receive Contact and Intake form
-   * submissions has been disconnected (the workflow is being rebuilt).
-   * Until a new webhook is wired back in, both forms fall back to a
-   * `mailto:` link to `contactEmail` instead of posting anywhere — see
-   * components/ContactForm.tsx and components/IntakeForm.tsx.
+   * n8n PRODUCTION webhook (Railway-hosted) that receives every form
+   * submission on the site — both the Contact form and the pre-call Intake
+   * form POST here. Each payload's `source` field (see ContactForm.tsx /
+   * IntakeForm.tsx) tells the n8n workflow which form it came from.
    */
+  formWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook/form-submitted'
 } as const;
 
 export const whatsappUrl = (message?: string): string => {

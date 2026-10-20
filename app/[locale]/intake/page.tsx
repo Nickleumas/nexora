@@ -9,9 +9,8 @@ import type { CanonicalFields } from '@/lib/intakeSchema';
 import type { Locale } from '@/i18n/request';
 import en from '@/messages/en.json';
 
-// English option labels, used in the submission payload whichever language
-// the visitor used. Only the option maps are passed down — not the whole
-// message tree.
+// English option labels, sent to the webhook whichever language the visitor
+// used. Only the option maps are passed down — not the whole message tree.
 const canonical: CanonicalFields = Object.fromEntries(
   Object.entries(en.intake.fields).map(([id, field]) => [
     id,
