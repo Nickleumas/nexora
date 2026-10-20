@@ -55,22 +55,17 @@ export const PLACEHOLDERS = {
   siteUrl: 'https://nexoraco.org',
 
   /**
-   * n8n webhook (Railway-hosted) that receives every form submission on the
-   * site — both the Contact form and the pre-call Intake form POST here.
-   * Each payload's `source` field (see ContactForm.tsx / IntakeForm.tsx)
-   * tells the n8n workflow which form it came from.
+   * n8n PRODUCTION webhook (Railway-hosted) that receives every form
+   * submission on the site — both the Contact form and the pre-call Intake
+   * form POST here. Each payload's `source` field (see ContactForm.tsx /
+   * IntakeForm.tsx) tells the n8n workflow which form it came from.
    *
-   * TEMPORARY: pointed at the `/webhook-test/` endpoint while the n8n
-   * workflow is being built. n8n test webhooks only fire while "Listen for
-   * test event" is active in the n8n editor, and typically stop after one
-   * call — fine for build/dev, NOT fit for live visitor traffic. Swap back
-   * to `/webhook/form-submitted` (the always-on production path) before
-   * relying on this for real submissions. Also note: both the production
-   * and test webhook on this Railway host currently fail from the browser
-   * with a CORS error (no `Access-Control-Allow-Origin` header) — that
-   * needs fixing in the n8n webhook node regardless of which path is used.
+   * CORS: the n8n webhook node has Allowed Origins set for
+   * https://nexora-nu-dun.vercel.app and https://nexoraco.org, and the
+   * workflow is Active — browser requests from either origin should now
+   * get a proper Access-Control-Allow-Origin response.
    */
-  formWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook-test/form-submitted'
+  formWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook/form-submitted'
 } as const;
 
 export const whatsappUrl = (message?: string): string => {
