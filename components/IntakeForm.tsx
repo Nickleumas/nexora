@@ -37,9 +37,8 @@ const prefersReducedMotion = () =>
  * - `canonical` is the English option labels; answers are always sent to the
  *   webhook in English so the team sees consistent values in either locale.
  * - On submit, a single flat JSON object is POSTed to
- *   `PLACEHOLDERS.formWebhookUrl` — the same n8n webhook the Contact form
- *   uses. The payload's `source` field tells the n8n workflow which form
- *   it came from.
+ *   `PLACEHOLDERS.beforeYouCallWebhookUrl` — its own n8n webhook, separate
+ *   from the Contact form's.
  */
 export default function IntakeForm({
   canonical
@@ -129,7 +128,7 @@ export default function IntakeForm({
       SUBMIT_TIMEOUT_MS
     );
     try {
-      const res = await fetch(PLACEHOLDERS.formWebhookUrl, {
+      const res = await fetch(PLACEHOLDERS.beforeYouCallWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,

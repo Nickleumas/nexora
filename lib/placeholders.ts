@@ -55,12 +55,17 @@ export const PLACEHOLDERS = {
   siteUrl: 'https://nexoraco.org',
 
   /**
-   * n8n PRODUCTION webhook (Railway-hosted) that receives every form
-   * submission on the site — both the Contact form and the pre-call Intake
-   * form POST here. Each payload's `source` field (see ContactForm.tsx /
-   * IntakeForm.tsx) tells the n8n workflow which form it came from.
+   * n8n PRODUCTION webhook (Railway-hosted) that receives Contact form
+   * submissions. See components/ContactForm.tsx.
    */
-  formWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook/form-submitted'
+  formWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook/form-submitted',
+
+  /**
+   * n8n PRODUCTION webhook (Railway-hosted), separate from `formWebhookUrl`,
+   * that receives submissions from the "Before Your Call" pre-call Intake
+   * form only. See components/IntakeForm.tsx.
+   */
+  beforeYouCallWebhookUrl: 'https://primary-production-0b912.up.railway.app/webhook/before-you-call'
 } as const;
 
 export const whatsappUrl = (message?: string): string => {

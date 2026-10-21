@@ -9,9 +9,9 @@ import Arrow from './Arrow';
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 /**
- * Contact form. Submissions POST as JSON to the n8n webhook
- * (`PLACEHOLDERS.formWebhookUrl`), shared with the Intake form — the
- * `source` field tells the n8n workflow which form sent it.
+ * Contact form. Submissions POST as JSON to its own n8n webhook
+ * (`PLACEHOLDERS.formWebhookUrl`) — separate from the Intake form's
+ * webhook (`PLACEHOLDERS.beforeYouCallWebhookUrl`).
  */
 export default function ContactForm() {
   const t = useTranslations('contact.form');
