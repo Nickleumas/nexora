@@ -5,10 +5,11 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type MouseEvent,
   type ReactNode
 } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { PLACEHOLDERS } from '@/lib/placeholders';
+import { PLACEHOLDERS, whatsappUrl } from '@/lib/placeholders';
 import { headlineFont } from '@/lib/typography';
 import {
   INTAKE_STEPS,
@@ -17,6 +18,7 @@ import {
   visibleFields,
   visibleSteps,
   type CanonicalFields,
+  type Step,
   type Values
 } from '@/lib/intakeSchema';
 import Arrow from './Arrow';
@@ -29,6 +31,59 @@ const SUBMIT_TIMEOUT_MS = 20_000;
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Reads the CURRENT step's fields straight out of the live DOM and merges
+ * them into `prev`, called right before validating/submitting each step.
+ *
+ * Why: browser autofill and password managers sometimes set an input's
+ * value without firing the events React listens to, so the controlled
+ * `value={...}` state can silently lag behind what the visitor actually
+ * sees on screen. Reading `form.elements` directly is unaffected by that —
+ * it reflects whatever is really rendered, however it got there. Only the
+ * fields belonging to `step` are touched; everything from earlier steps
+ * stays in `prev` untouched (those inputs aren't in the DOM any more).
+ */
+function syncStepFromDom(form: HTMLFormElement, step: Step, prev: Values): Values {
+  const next = { ...prev };
+
+  const readOne = (name: string): string | undefined => {
+    const el = form.elements.namedItem(name);
+    if (!el || el instanceof RadioNodeList) return undefined;
+    return (el as HTMLInputElement | HTMLTextAreaElement).value;
+  };
+
+  for (const f of step.fields) {
+    if (f.type === 'radio') {
+      const anyRendered = form.querySelector(`[name="${f.id}"]`);
+      if (anyRendered) {
+        const checked = form.querySelector<HTMLInputElement>(`[name="${f.id}"]:checked`);
+        next[f.id] = checked ? checked.value : '';
+      }
+    } else if (f.type === 'checkbox-group') {
+      const anyRendered = form.querySelector(`[name="${f.id}"]`);
+      if (anyRendered) {
+        next[f.id] = [
+          ...form.querySelectorAll<HTMLInputElement>(`[name="${f.id}"]:checked`)
+        ].map((el) => el.value);
+      }
+    } else {
+      const v = readOne(f.id);
+      if (v !== undefined) next[f.id] = v;
+    }
+
+    if (f.hasOther) {
+      const v = readOne(`${f.id}_other`);
+      if (v !== undefined) next[`${f.id}_other`] = v;
+    }
+    if (f.toggleId) {
+      const toggleEl = form.querySelector<HTMLInputElement>(`[name="${f.toggleId}"]`);
+      if (toggleEl) next[f.toggleId] = toggleEl.checked ? 'yes' : '';
+    }
+  }
+
+  return next;
+}
 
 /**
  * Multi-step pre-call intake form, shared by /en/intake and /he/intake.
@@ -104,18 +159,33 @@ export default function IntakeForm({
       ?.focus();
   };
 
-  const goBack = () => {
+  const goBack = (e: MouseEvent<HTMLButtonElement>) => {
     if (index === 0) return;
+    // Sync this step's DOM into state before leaving it — even going
+    // backward, not just forward — so nothing typed or autofilled here is
+    // lost if the visitor comes back to this step later.
+    if (e.currentTarget.form) {
+      setValues(syncStepFromDom(e.currentTarget.form, step, values));
+    }
     setErrors({});
     setStatus('idle');
     moveFocus.current = true;
     setStepId(steps[index - 1].id);
   };
 
-  const submit = async () => {
-    // Honeypot: real visitors never see or fill this field. If it has a value,
-    // pretend everything worked and drop the submission without telling the bot.
-    if (trap) {
+  const submit = async (vals: Values, form: HTMLFormElement | null) => {
+    // Honeypot: real visitors never see or fill this field. Read it straight
+    // from the DOM too (not just React state) — a bot driving the page
+    // programmatically can set a value without firing the events React
+    // listens for, same risk as autofill, and we don't want that silently
+    // bypassing the trap. If it has a value, pretend everything worked and
+    // drop the submission without telling the bot.
+    const trapEl = form?.elements.namedItem('company_website');
+    const trapValue =
+      trapEl && !(trapEl instanceof RadioNodeList)
+        ? (trapEl as HTMLInputElement).value
+        : trap;
+    if (trapValue) {
       setStatus('success');
       moveFocus.current = true;
       return;
@@ -133,7 +203,7 @@ export default function IntakeForm({
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
-          ...buildPayload(values, canonical),
+          ...buildPayload(vals, canonical),
           locale,
           source: 'nexora-intake-form',
           submittedAt: new Date().toISOString()
@@ -143,6 +213,9 @@ export default function IntakeForm({
       moveFocus.current = true;
       setStatus('success');
     } catch (err) {
+      // Never silent, and never lose what the visitor typed: `values` is
+      // untouched here, status just flips to 'error' so the same step (with
+      // everything still filled in) stays on screen with a retry option.
       console.error('[intake] Submission failed:', err);
       setStatus('error');
     } finally {
@@ -150,13 +223,17 @@ export default function IntakeForm({
     }
   };
 
-  // Enter inside a text field lands here too, so it advances the wizard the
-  // same way the Next button does.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    const found = validateStep(step, values);
+    // Pull the current step's fields straight from the DOM before checking
+    // anything, so autofilled values that never reached React state (a real,
+    // observed browser quirk) still make it into validation and the payload.
+    const synced = syncStepFromDom(e.currentTarget, step, values);
+    setValues(synced);
+
+    const found = validateStep(step, synced);
     if (Object.keys(found).length > 0) {
       setErrors(found);
       focusFirstInvalid(found);
@@ -165,7 +242,7 @@ export default function IntakeForm({
     setErrors({});
 
     if (isLast) {
-      void submit();
+      void submit(synced, e.currentTarget);
       return;
     }
     setStatus('idle');
@@ -203,6 +280,8 @@ export default function IntakeForm({
     'label-caps pill-arrow inline-flex items-center rounded-sharp border border-ink bg-ink px-6 py-3.5 text-bone transition-colors hover:border-clay hover:bg-clay focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay disabled:pointer-events-none disabled:opacity-60 sm:px-8';
   const secondaryBtn =
     'label-caps pill-arrow inline-flex items-center rounded-sharp border border-silver bg-transparent px-6 py-3.5 text-ink-soft transition-colors hover:border-clay hover:text-clay focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay disabled:pointer-events-none disabled:opacity-60 sm:px-8';
+
+  const hasErrors = Object.keys(errors).length > 0;
 
   const errorMessage: ReactNode =
     status === 'error'
@@ -292,13 +371,34 @@ export default function IntakeForm({
       </div>
 
       {status === 'error' && (
+        <div className="mt-10">
+          <p role="alert" className="text-sm leading-6 text-brick">
+            {errorMessage}
+          </p>
+          <p className="mt-2 text-sm leading-6 text-ink-soft">
+            <a
+              href={whatsappUrl(t('errors.whatsappMessage'))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              {t('errors.whatsappFallback')}
+            </a>
+          </p>
+        </div>
+      )}
+
+      {hasErrors && (
         <p role="alert" className="mt-10 text-sm leading-6 text-brick">
-          {errorMessage}
+          {t('errors.fixHighlighted')}
         </p>
       )}
 
       {/* Back sits at the inline-start edge, Next/Submit at the inline-end edge
-          — flex follows the page direction, so this mirrors in Hebrew. */}
+          — flex follows the page direction, so this mirrors in Hebrew. The
+          form intentionally never resets on failure — everything the visitor
+          entered stays in place, and the primary button becomes "Try again",
+          re-running the exact same submit flow. */}
       <div className="mt-12 flex items-center justify-between gap-4">
         {index > 0 ? (
           <button
@@ -318,7 +418,9 @@ export default function IntakeForm({
 
         <button type="submit" disabled={isSubmitting} className={primaryBtn}>
           <span>
-            {isLast
+            {isLast && status === 'error'
+              ? t('nav.tryAgain')
+              : isLast
               ? isSubmitting
                 ? t('nav.submitting')
                 : t('nav.submit')

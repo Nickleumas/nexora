@@ -347,7 +347,7 @@
       "italic": "A few lines is enough. We read every one.",
       "note": "Your message is sent directly to our team. We reply as soon as we can.",
       "success": "Thank you. Your message has been received, and we will be in touch shortly.",
-      "error": "Something went wrong while sending. Please try again, or reach us on WhatsApp or by email.",
+      "error": "Something went wrong while sending. Please try again in a moment, or write to us at <mail>{email}</mail>.",
       "fields": {
         "name": "Name",
         "email": "Email",
@@ -355,7 +355,16 @@
         "message": "Reason for your message",
         "messagePlaceholder": "Tell us briefly what you'd like help with."
       },
+      "fieldErrors": {
+        "required": "This field is required.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid phone number.",
+        "fixHighlighted": "Please fix the highlighted fields above."
+      },
       "submit": "Send",
+      "tryAgain": "Try again",
+      "whatsappFallback": "Or message us on WhatsApp instead.",
+      "whatsappMessage": "Hi, I tried to send a message through the site but it didn't go through.",
       "subjectLine": "Inquiry from NEXORA site"
     }
   },
@@ -476,7 +485,8 @@
       "back": "Back",
       "next": "Next",
       "submit": "Submit",
-      "submitting": "Sending…"
+      "submitting": "Sending…",
+      "tryAgain": "Try again"
     },
     "otherPlaceholder": "Please tell us more",
     "errors": {
@@ -484,7 +494,10 @@
       "choose": "Please choose an option.",
       "email": "Please enter a valid email address.",
       "phone": "Please enter a valid phone number.",
-      "submit": "We couldn't send your details just now. Please try again in a moment, or write to us at <mail>{email}</mail>."
+      "submit": "We couldn't send your details just now. Please try again in a moment, or write to us at <mail>{email}</mail>.",
+      "fixHighlighted": "Please fix the highlighted fields above.",
+      "whatsappFallback": "Or message us on WhatsApp instead.",
+      "whatsappMessage": "Hi, I tried to submit the pre-call questionnaire on the site but it didn't go through."
     },
     "thankYou": "Thank you for taking a few minutes to tell us about yourself. We'll review your information before our call so that, when we speak, we can focus on what truly matters to you and explore how NEXORA can make your move and transition to life in Israel simpler and smoother.",
     "steps": {

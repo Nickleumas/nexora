@@ -14,6 +14,8 @@
  * Field ids double as the JSON keys sent to the webhook.
  */
 
+import { isValidEmail, isValidPhone } from './validation';
+
 export type Values = Record<string, string | string[]>;
 
 export type FieldType =
@@ -293,8 +295,6 @@ export const visibleSteps = (v: Values): Step[] =>
 export const visibleFields = (step: Step, v: Values): Field[] =>
   step.fields.filter((f) => !f.showIf || f.showIf(v));
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 /** Returns `{ fieldId: 'required' | 'email' | 'phone' }` for every failing field in the step. */
 export function validateStep(
   step: Step,
@@ -308,10 +308,10 @@ export function validateStep(
       errors[f.id] = 'required';
       continue;
     }
-    if (value && f.format === 'email' && !EMAIL_RE.test(value)) {
+    if (value && f.format === 'email' && !isValidEmail(value)) {
       errors[f.id] = 'email';
     }
-    if (value && f.format === 'phone' && value.replace(/\D/g, '').length < 7) {
+    if (value && f.format === 'phone' && !isValidPhone(value)) {
       errors[f.id] = 'phone';
     }
   }

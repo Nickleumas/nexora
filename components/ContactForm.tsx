@@ -1,12 +1,40 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { PLACEHOLDERS } from '@/lib/placeholders';
+import { PLACEHOLDERS, whatsappUrl } from '@/lib/placeholders';
+import { isValidEmail, isValidPhone } from '@/lib/validation';
 import { bodyFont, headlineFont } from '@/lib/typography';
 import Arrow from './Arrow';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
+type FieldId = 'name' | 'email' | 'phone' | 'message';
+type FieldError = 'required' | 'email' | 'phone';
+
+// Mirrors components/IntakeForm.tsx's own guard — Enter in a single-line
+// input should never submit the form early; a textarea still gets a normal
+// line break (this handler is only attached to the three single-line inputs).
+const preventEnterSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+    e.preventDefault();
+  }
+};
+
+function validate(values: Record<FieldId, string>): Partial<Record<FieldId, FieldError>> {
+  const errors: Partial<Record<FieldId, FieldError>> = {};
+  for (const id of ['name', 'email', 'phone', 'message'] as const) {
+    if (!values[id]) {
+      errors[id] = 'required';
+    }
+  }
+  if (values.email && !errors.email && !isValidEmail(values.email)) {
+    errors.email = 'email';
+  }
+  if (values.phone && !errors.phone && !isValidPhone(values.phone)) {
+    errors.phone = 'phone';
+  }
+  return errors;
+}
 
 /**
  * Contact form. Submissions POST as JSON to its own n8n webhook
@@ -19,25 +47,27 @@ export default function ContactForm() {
   const headline = headlineFont(locale);
   const body = bodyFont(locale);
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<Partial<Record<FieldId, FieldError>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const isSubmitting = status === 'submitting';
+  const hasErrors = Object.keys(errors).length > 0;
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const clearError = (id: FieldId) =>
+    setErrors((prev) => {
+      if (!prev[id]) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+
+  const submit = async (values: Record<FieldId, string>, form: HTMLFormElement) => {
     setStatus('submitting');
     try {
       const res = await fetch(PLACEHOLDERS.formWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name,
-          email,
-          phone,
-          message,
+          ...values,
           subject: t('subjectLine'),
           locale,
           source: 'nexora-contact-form',
@@ -46,16 +76,81 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
       setStatus('success');
-      setName('');
-      setEmail('');
-      setPhone('');
-      setMessage('');
+      // Inputs are uncontrolled (see render below), so clear them the native
+      // way — resets every field back to its defaultValue ('').
+      form.reset();
     } catch {
+      // Never silent, and never lose what the visitor typed: the form is
+      // never reset here, so everything stays on screen with a retry option.
       setStatus('error');
     }
   };
 
-  const inputClass = `${body} w-full border-0 border-b border-silver/70 bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-ink-soft/40 focus:border-clay focus:outline-none focus:ring-0 disabled:opacity-60`;
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    // Read straight from the DOM before validating, so autofilled values
+    // that never reached React state (a real browser quirk, not just a
+    // hypothetical) are still caught.
+    const form = e.currentTarget;
+    const read = (id: FieldId) =>
+      (form.elements.namedItem(id) as HTMLInputElement | HTMLTextAreaElement | null)
+        ?.value.trim() ?? '';
+    const values: Record<FieldId, string> = {
+      name: read('name'),
+      email: read('email'),
+      phone: read('phone'),
+      message: read('message')
+    };
+
+    const found = validate(values);
+    if (Object.keys(found).length > 0) {
+      setErrors(found);
+      const firstId = (['name', 'email', 'phone', 'message'] as const).find(
+        (id) => found[id]
+      );
+      (form.elements.namedItem(firstId ?? '') as HTMLElement | null)?.focus();
+      return;
+    }
+    setErrors({});
+    void submit(values, form);
+  };
+
+  const inputClass = (hasError: boolean) =>
+    `${body} w-full border-0 border-b bg-transparent px-0 py-3 text-[15px] text-ink placeholder:text-ink-soft/40 focus:border-clay focus:outline-none focus:ring-0 disabled:opacity-60 ${hasError ? 'border-brick' : 'border-silver/70'}`;
+
+  const fieldError = (id: FieldId): ReactNode => {
+    const kind = errors[id];
+    if (!kind) return null;
+    const text =
+      kind === 'required'
+        ? t('fieldErrors.required')
+        : kind === 'email'
+          ? t('fieldErrors.email')
+          : t('fieldErrors.phone');
+    return (
+      <p id={`contact-${id}-error`} role="alert" className="mt-2 text-sm text-brick">
+        {text}
+      </p>
+    );
+  };
+
+  const errorMessage: ReactNode =
+    status === 'error'
+      ? t.rich('error', {
+          email: PLACEHOLDERS.contactEmail,
+          mail: (chunks) => (
+            <a
+              href={`mailto:${PLACEHOLDERS.contactEmail}`}
+              dir="ltr"
+              className="underline underline-offset-4"
+            >
+              {chunks}
+            </a>
+          )
+        })
+      : null;
 
   return (
     <section id="contact-form" className="bg-bone text-ink scroll-mt-24">
@@ -72,7 +167,7 @@ export default function ContactForm() {
           <div aria-hidden="true" className="mx-auto mt-8 h-px w-12 bg-taupe/40" />
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-14 space-y-8">
+        <form noValidate onSubmit={handleSubmit} className="mt-14 space-y-8">
           <div>
             <label
               htmlFor="contact-name"
@@ -82,13 +177,19 @@ export default function ContactForm() {
             </label>
             <input
               id="contact-name"
+              name="name"
               type="text"
-              required
+              autoComplete="name"
               disabled={isSubmitting}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className={inputClass}
+              defaultValue=""
+              onChange={() => clearError('name')}
+              onInput={() => clearError('name')}
+              onKeyDown={preventEnterSubmit}
+              aria-invalid={errors.name ? true : undefined}
+              aria-describedby={errors.name ? 'contact-name-error' : undefined}
+              className={inputClass(!!errors.name)}
             />
+            {fieldError('name')}
           </div>
 
           <div>
@@ -100,13 +201,19 @@ export default function ContactForm() {
             </label>
             <input
               id="contact-email"
+              name="email"
               type="email"
-              required
+              autoComplete="email"
               disabled={isSubmitting}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputClass}
+              defaultValue=""
+              onChange={() => clearError('email')}
+              onInput={() => clearError('email')}
+              onKeyDown={preventEnterSubmit}
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={errors.email ? 'contact-email-error' : undefined}
+              className={inputClass(!!errors.email)}
             />
+            {fieldError('email')}
           </div>
 
           <div>
@@ -118,13 +225,20 @@ export default function ContactForm() {
             </label>
             <input
               id="contact-phone"
+              name="phone"
               type="tel"
-              required
+              autoComplete="tel"
               disabled={isSubmitting}
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className={inputClass}
+              defaultValue=""
+              onChange={() => clearError('phone')}
+              onInput={() => clearError('phone')}
+              onKeyDown={preventEnterSubmit}
+              dir="ltr"
+              aria-invalid={errors.phone ? true : undefined}
+              aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
+              className={`${inputClass(!!errors.phone)} rtl:text-right`}
             />
+            {fieldError('phone')}
           </div>
 
           <div>
@@ -136,15 +250,43 @@ export default function ContactForm() {
             </label>
             <textarea
               id="contact-message"
-              required
+              name="message"
               disabled={isSubmitting}
               rows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              defaultValue=""
+              onChange={() => clearError('message')}
+              onInput={() => clearError('message')}
               placeholder={t('fields.messagePlaceholder')}
-              className={`${inputClass} mt-1 resize-none`}
+              aria-invalid={errors.message ? true : undefined}
+              aria-describedby={errors.message ? 'contact-message-error' : undefined}
+              className={`${inputClass(!!errors.message)} mt-1 resize-none`}
             />
+            {fieldError('message')}
           </div>
+
+          {status === 'error' && (
+            <div>
+              <p role="alert" className={`${body} text-sm text-brick`}>
+                {errorMessage}
+              </p>
+              <p className={`${body} mt-2 text-sm text-ink-soft`}>
+                <a
+                  href={whatsappUrl(t('whatsappMessage'))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  {t('whatsappFallback')}
+                </a>
+              </p>
+            </div>
+          )}
+
+          {hasErrors && (
+            <p role="alert" className={`${body} text-sm text-brick`}>
+              {t('fieldErrors.fixHighlighted')}
+            </p>
+          )}
 
           <div className="flex flex-col items-start gap-5 pt-4">
             <button
@@ -152,19 +294,16 @@ export default function ContactForm() {
               disabled={isSubmitting}
               className={`${body} label-caps pill-arrow rounded-sharp inline-flex items-center border border-ink bg-ink px-8 py-3.5 text-bone transition-colors hover:border-clay hover:bg-clay disabled:pointer-events-none disabled:opacity-60`}
             >
-              <span>{t('submit')}</span>
+              <span>{status === 'error' ? t('tryAgain') : t('submit')}</span>
               <Arrow />
             </button>
 
-            {status === 'success' ? (
+            {status === 'success' && (
               <p className={`${body} text-sm text-clay`} role="status">
                 {t('success')}
               </p>
-            ) : status === 'error' ? (
-              <p className={`${body} text-sm text-clay`} role="alert">
-                {t('error')}
-              </p>
-            ) : (
+            )}
+            {status === 'idle' && !hasErrors && (
               <p className={`${body} text-xs italic text-ink-soft/60`}>
                 {t('note')}
               </p>

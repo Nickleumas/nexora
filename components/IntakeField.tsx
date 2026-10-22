@@ -22,6 +22,17 @@ const inputBase =
 const inputOk = 'border-silver/70';
 const inputBad = 'border-brick';
 
+// This is a multi-step wizard with one submit button shared by every step —
+// without this, pressing Enter in any single-line input submits the form
+// natively, silently skipping to the next step (or submitting early on the
+// last one) before the visitor meant to. Textareas are left alone: Enter
+// there should just add a line break, as visitors expect.
+const preventEnterSubmit = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+    e.preventDefault();
+  }
+};
+
 /**
  * Renders one question of the intake form. All copy comes from
  * `messages/*.json` (`intake.fields.<id>.*`); structure comes from the field
@@ -61,13 +72,24 @@ export default function IntakeField({ field, values, error, onChange }: Props) {
 
   // ---- Single-line and multi-line text --------------------------------------
   if (type === 'text' || type === 'email' || type === 'tel' || type === 'textarea') {
+    // Deliberately UNCONTROLLED (defaultValue, not value): a React-controlled
+    // input re-asserts its state value on every re-render, which silently
+    // wipes out a value the browser set directly (autofill, a password
+    // manager) the moment anything ELSE on the page causes a re-render —
+    // confirmed with a real repro, not just a theoretical risk. Leaving the
+    // DOM as the source of truth means nothing ever fights the browser; we
+    // just read the DOM back into state on change/input and again right
+    // before validating (see syncStepFromDom in IntakeForm.tsx).
     const common = {
       id: `intake-${id}`,
       name: id,
-      value: asString(values[id]),
+      defaultValue: asString(values[id]),
       onChange: (
         e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
       ) => onChange(id, e.target.value),
+      onInput: (
+        e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>
+      ) => onChange(id, e.currentTarget.value),
       'aria-required': field.required || undefined,
       'aria-invalid': error ? true : undefined,
       'aria-describedby': describedBy,
@@ -104,6 +126,7 @@ export default function IntakeField({ field, values, error, onChange }: Props) {
             inputMode={field.inputMode}
             autoComplete={field.autoComplete}
             dir={ltrValue ? 'ltr' : undefined}
+            onKeyDown={preventEnterSubmit}
             className={`${common.className}${ltrValue ? ' rtl:text-right' : ''}`}
           />
         )}
@@ -184,8 +207,10 @@ export default function IntakeField({ field, values, error, onChange }: Props) {
                       name={`${id}_other`}
                       aria-label={`${label} — ${t(`fields.${id}.options.other`)}`}
                       placeholder={t('otherPlaceholder')}
-                      value={asString(values[`${id}_other`])}
+                      defaultValue={asString(values[`${id}_other`])}
                       onChange={(e) => onChange(`${id}_other`, e.target.value)}
+                      onInput={(e) => onChange(`${id}_other`, e.currentTarget.value)}
+                      onKeyDown={preventEnterSubmit}
                       className={`${inputBase} ${inputOk} py-2`}
                     />
                   </div>
